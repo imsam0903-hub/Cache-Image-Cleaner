@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "跟随浏览器"
+  },
+  "reconnect": {
+    "message": "重新连接"
   }
 }

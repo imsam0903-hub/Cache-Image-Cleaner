@@ -1,7 +1,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 
-const send = message => chrome.runtime.sendMessage(message);
+
 
 const date = at => new Date(at).toLocaleString(document.documentElement.lang);
 const outcomes = {error:'error', success:'done', reload_skipped:'reloadSkipped', reload_failed:'reloadFailed'};
@@ -13,7 +13,7 @@ async function refresh() {
   if (ticket !== revision) return;
   if (!ready) {
     byId('range').value = String(data.rangeHours);
-    byId('origins').value = data.exclusions.join('\n');
+    byId('origins').value = (Array.isArray(data.exclusions)?data.exclusions:[]).join('\n');
     ready = true;
   }
   const paused = data.enabled && data.pauseUntil > Date.now();
@@ -34,7 +34,7 @@ async function update(message) {
     const result = await send(message);
     notify(result.ok ? 'saved' : result.invalid ? 'invalid' : 'scheduleError');
     await refresh();
-  } catch { notify('connectionError'); }
+  } catch(e) { byId('notice').textContent=connectionNotice(e); }
 }
 byId('pauseButtons').onclick = event => {
   if (event.target.matches('button')) void update({type:'PAUSE',hours:Number(event.target.dataset.hours)});
@@ -51,7 +51,7 @@ document.querySelector('form').onsubmit = event => {
     void update({type:'OPTIONS',rangeHours:Number(byId('range').value),exclusions:origins});
   } catch { notify('invalid'); }
 };
-const reload = () => refresh().catch(() => notify('connectionError'));
+const reload = () => refresh().catch(e => {byId('notice').textContent=connectionNotice(e);});
 chrome.storage.onChanged.addListener(reload);
 window.addEventListener('focus',reload);
 setInterval(reload,60000);

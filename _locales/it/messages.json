@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "Lingua del browser"
+  },
+  "reconnect": {
+    "message": "Riconnetti"
   }
 }

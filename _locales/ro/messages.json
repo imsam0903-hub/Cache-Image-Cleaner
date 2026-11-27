@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "Limba browserului"
+  },
+  "reconnect": {
+    "message": "Reconectare"
   }
 }

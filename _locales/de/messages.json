@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "Browsersprache"
+  },
+  "reconnect": {
+    "message": "Erneut verbinden"
   }
 }

@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "Theo trình duyệt"
+  },
+  "reconnect": {
+    "message": "Kết nối lại"
   }
 }

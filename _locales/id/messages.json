@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "Bahasa browser"
+  },
+  "reconnect": {
+    "message": "Sambungkan ulang"
   }
 }

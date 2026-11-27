@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "Язык браузера"
+  },
+  "reconnect": {
+    "message": "Переподключиться"
   }
 }

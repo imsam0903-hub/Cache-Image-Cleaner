@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "Idioma del navegador"
+  },
+  "reconnect": {
+    "message": "Reconectar"
   }
 }

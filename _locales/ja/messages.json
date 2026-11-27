@@ -187,5 +187,8 @@
   },
   "useBrowser": {
     "message": "ブラウザの言語を使用"
+  },
+  "reconnect": {
+    "message": "再接続"
   }
 }

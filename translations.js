@@ -63,7 +63,8 @@ const translations = {
     "manual": "Manual",
     "site": "Current site",
     "language": "Language",
-    "useBrowser": "Browser default"
+    "useBrowser": "Browser default",
+    "reconnect": "Reconnect"
   },
   "ko": {
     "extName": "캐시 이미지·파일 정리기",
@@ -128,7 +129,8 @@ const translations = {
     "manual": "지금 정리",
     "site": "현재 사이트",
     "language": "언어 설정",
-    "useBrowser": "브라우저 언어 사용"
+    "useBrowser": "브라우저 언어 사용",
+    "reconnect": "연결 다시 시도"
   },
   "ja": {
     "extName": "キャッシュ画像・ファイルクリーナー",
@@ -193,7 +195,8 @@ const translations = {
     "manual": "手動",
     "site": "現在のサイト",
     "language": "言語設定",
-    "useBrowser": "ブラウザの言語を使用"
+    "useBrowser": "ブラウザの言語を使用",
+    "reconnect": "再接続"
   },
   "ro": {
     "extName": "Curățare cache web",
@@ -258,7 +261,8 @@ const translations = {
     "manual": "Manuală",
     "site": "Site curent",
     "language": "Limbă",
-    "useBrowser": "Limba browserului"
+    "useBrowser": "Limba browserului",
+    "reconnect": "Reconectare"
   },
   "es": {
     "extName": "Limpiador de caché web",
@@ -323,7 +327,8 @@ const translations = {
     "manual": "Manual",
     "site": "Sitio actual",
     "language": "Idioma",
-    "useBrowser": "Idioma del navegador"
+    "useBrowser": "Idioma del navegador",
+    "reconnect": "Reconectar"
   },
   "fr": {
     "extName": "Nettoyeur de cache web",
@@ -388,7 +393,8 @@ const translations = {
     "manual": "Manuel",
     "site": "Site actuel",
     "language": "Langue",
-    "useBrowser": "Langue du navigateur"
+    "useBrowser": "Langue du navigateur",
+    "reconnect": "Reconnecter"
   },
   "de": {
     "extName": "Webcache-Reinigung",
@@ -453,7 +459,8 @@ const translations = {
     "manual": "Manuell",
     "site": "Aktuelle Website",
     "language": "Sprache",
-    "useBrowser": "Browsersprache"
+    "useBrowser": "Browsersprache",
+    "reconnect": "Erneut verbinden"
   },
   "it": {
     "extName": "Pulizia della cache web",
@@ -518,7 +525,8 @@ const translations = {
     "manual": "Manuale",
     "site": "Sito corrente",
     "language": "Lingua",
-    "useBrowser": "Lingua del browser"
+    "useBrowser": "Lingua del browser",
+    "reconnect": "Riconnetti"
   },
   "zh-CN": {
     "extName": "网页缓存清理工具",
@@ -583,7 +591,8 @@ const translations = {
     "manual": "手动清理",
     "site": "当前网站",
     "language": "语言",
-    "useBrowser": "跟随浏览器"
+    "useBrowser": "跟随浏览器",
+    "reconnect": "重新连接"
   },
   "pt-BR": {
     "extName": "Limpeza de cache da Web",
@@ -648,7 +657,8 @@ const translations = {
     "manual": "Manual",
     "site": "Site atual",
     "language": "Idioma",
-    "useBrowser": "Idioma do navegador"
+    "useBrowser": "Idioma do navegador",
+    "reconnect": "Reconectar"
   },
   "ru": {
     "extName": "Очистка веб-кеша",
@@ -713,7 +723,8 @@ const translations = {
     "manual": "Вручную",
     "site": "Текущий сайт",
     "language": "Язык",
-    "useBrowser": "Язык браузера"
+    "useBrowser": "Язык браузера",
+    "reconnect": "Переподключиться"
   },
   "vi": {
     "extName": "Dọn bộ nhớ đệm web",
@@ -778,7 +789,8 @@ const translations = {
     "manual": "Thủ công",
     "site": "Trang hiện tại",
     "language": "Ngôn ngữ",
-    "useBrowser": "Theo trình duyệt"
+    "useBrowser": "Theo trình duyệt",
+    "reconnect": "Kết nối lại"
   },
   "id": {
     "extName": "Pembersih cache web",
@@ -843,6 +855,7 @@ const translations = {
     "manual": "Manual",
     "site": "Situs saat ini",
     "language": "Bahasa",
-    "useBrowser": "Bahasa browser"
+    "useBrowser": "Bahasa browser",
+    "reconnect": "Sambungkan ulang"
   }
 };

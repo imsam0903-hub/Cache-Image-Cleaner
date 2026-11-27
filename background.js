@@ -6,15 +6,18 @@ const local = chrome.storage.local;
 const validHours = n => HOURS.includes(n) ? n : 24;
 let scheduleTail = Promise.resolve();
 let active = null;
+const getAlarm = async () => (await chrome.alarms.getAll()).find(a => a.name === ALARM);
+const rangeValues = [0,1,24,168,672];
 async function settings() {
   const s = await local.get(DEFAULTS);
-  return {...s, enabled: s.enabled === true, intervalHours: validHours(s.intervalHours)};
+  return {...s, enabled: s.enabled === true, intervalHours: validHours(Number(s.intervalHours)),
+    pauseUntil: Number.isFinite(s.pauseUntil) ? s.pauseUntil : 0};
 }
 function ensureSchedule() {
   const run = scheduleTail.catch(() => {}).then(async () => {
     try {
       const s = await settings();
-      const a = await chrome.alarms.get(ALARM);
+      const a = await getAlarm();
       const minutes = s.intervalHours * 60;
       const paused = s.pauseUntil > Date.now();
       if (!s.enabled) {
@@ -22,10 +25,10 @@ function ensureSchedule() {
       } else if (!a || a.periodInMinutes !== minutes || (paused && Math.abs(a.scheduledTime - s.pauseUntil) > 1000)) {
         await chrome.alarms.create(ALARM, {when: paused ? s.pauseUntil : Date.now() + minutes * 60000, periodInMinutes: minutes});
         // Chrome 111 supports promise creation; verify the actual registration.
-        const next = await chrome.alarms.get(ALARM);
+        const next = await getAlarm();
         if (!next || next.periodInMinutes !== minutes) throw new Error('alarm not registered');
       }
-      await local.set({scheduleFailed: false});
+      if ((await local.get({scheduleFailed:false})).scheduleFailed) await local.set({scheduleFailed: false});
       return true;
     } catch (e) {
       console.error('Schedule failure', e);
@@ -53,7 +56,7 @@ async function record(source, outcome) {
   }
   try {
     const {history} = await local.get({history: []});
-    data.history = [data.lastAttempt, ...history].slice(0, 100);
+    data.history = [data.lastAttempt, ...(Array.isArray(history) ? history : [])].slice(0, 100);
     await local.set(data); return {outcome}; }
   catch (e) { console.error('Status save failed', e); return {outcome, saveFailed: true}; }
 }
@@ -69,6 +72,7 @@ function clean(source, expected) {
       const s = await settings();
       if (source === 'auto' && (!s.enabled || s.pauseUntil > Date.now())) return {outcome:'paused'};
       if (site && s.exclusions.includes(site.origin)) return {outcome:'excluded'};
+      if (!rangeValues.includes(s.rangeHours) || !Array.isArray(s.exclusions) || s.exclusions.some(v => {try {const u = new URL(v); return !['http:', 'https:'].includes(u.protocol) || u.origin !== v;} catch {return true;}})) throw new Error('Invalid cleanup settings; save settings again');
       const options = {since: s.rangeHours ? Date.now() - s.rangeHours * 3600000 : 0};
       if (site) options.origins = [site.origin];
       else if (s.exclusions.length) options.excludeOrigins = s.exclusions;
@@ -113,15 +117,30 @@ chrome.alarms.onAlarm.addListener(async a => {
   try {if ((await settings()).enabled) await clean('auto');} catch (e) {console.error(e);}
 });
 chrome.runtime.onMessage.addListener((m, sender, respond) => {
-  if (sender.id !== chrome.runtime.id || !['popup.html','settings.html'].some(page => sender.url === chrome.runtime.getURL(page))) return;
+  if (sender.id !== chrome.runtime.id) return;
+  const base = chrome.runtime.getURL('');
+  // Internal pages only; Chrome may omit sender.url for an extension context.
+  let trusted = false;
+  if (sender.url) {
+    try { const u = new URL(sender.url); trusted = ['popup.html','settings.html'].some(page => u.protocol + '//' + u.host + u.pathname === base + page); } catch {}
+  } else trusted = sender.origin === base.slice(0,-1) || (!sender.origin && !sender.tab);
+  if (!trusted) { console.warn('Rejected internal request', m?.type); respond({failed:true,code:'UNTRUSTED_SENDER'}); return; }
   let task;
   if (m?.type === 'STATUS') task = (async () => {
     const s = await settings();
     const d = await local.get({lastSuccessfulCleanupAt:null,lastFullCleanupAt:null,lastAttempt:null,scheduleFailed:false});
-    const a = await chrome.alarms.get(ALARM);
-    return {s,...d,busy:!!active,next:s.enabled && a?.periodInMinutes === s.intervalHours*60 ? a.scheduledTime : null};
+    let a, scheduleFailed = d.scheduleFailed;
+    try {
+      a = await getAlarm();
+      if (s.enabled && (!a || a.periodInMinutes !== s.intervalHours*60)) {
+        // Reconcile missing alarms without blocking status if the alarm API fails.
+        if (await ensureSchedule()) { a = await getAlarm(); scheduleFailed = false; }
+        else scheduleFailed = true;
+      }
+    } catch (e) { console.warn('Status alarm lookup failed', e); scheduleFailed = true; }
+    return {s,...d,scheduleFailed,busy:!!active,next:s.enabled && a?.periodInMinutes === s.intervalHours*60 ? a.scheduledTime : null};
   })();
-  else if (m?.type === 'DETAIL') task = local.get({...DEFAULTS, history: []});
+  else if (m?.type === 'DETAIL') task = (async () => { const s = await settings(); const {history} = await local.get({history:[]}); return {...s,history:Array.isArray(history)?history.filter(row=>row && Number.isFinite(row.at)):[]}; })();
   else if (m?.type === 'OPTIONS') task = (async () => {
     if (![0,1,24,168,672].includes(m.rangeHours) || !Array.isArray(m.exclusions) || m.exclusions.length > 100) return {invalid:true};
     const origins = [];
@@ -149,8 +168,8 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
   else if (m?.type === 'CLEAN_NOW') task = clean('manual');
   else if (m?.type === 'SITE') task = getActiveSite().then(site=>({site}));
   else if (m?.type === 'CLEAN_SITE') task = clean('site',m.site);
-  else return;
-  Promise.resolve(task).then(respond, e => {console.error(e);respond({failed:true});});
+  else { respond({failed:true,code:'UNKNOWN_REQUEST'}); return; }
+  Promise.resolve(task).then(respond, e => {console.error('Request failed',m?.type,e);respond({failed:true,code:'WORKER_'+m?.type});});
   return true;
 });
 void ensureSchedule();
