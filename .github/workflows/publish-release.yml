@@ -1,0 +1,61 @@
+name: Publish versioned release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build versioned packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p dist
+          MANIFEST_PATH="$(find . -type f -name manifest.json -not -path './.git/*' -not -path './dist/*' | sort | head -n 1)"
+          if [[ -z "${MANIFEST_PATH}" ]]; then
+            echo "manifest.json not found" >&2
+            exit 1
+          fi
+          MANIFEST_DIR="$(dirname "${MANIFEST_PATH}")"
+          MANIFEST_VERSION="$(node -e "const m=require('./' + process.argv[1]); process.stdout.write(m.version)" "${MANIFEST_PATH#./}")"
+          if [[ "v${MANIFEST_VERSION}" != "${TAG}" ]]; then
+            echo "Tag ${TAG} does not match manifest version ${MANIFEST_VERSION}" >&2
+            exit 1
+          fi
+          (
+            cd "${MANIFEST_DIR}"
+            zip -qr "${GITHUB_WORKSPACE}/dist/${GITHUB_REPOSITORY##*/}-${TAG}-install.zip" . \
+              -x ".git/*" ".github/*" "dist/*" "docs/*" "tests/*" \
+                 "README*" "CHANGELOG*" "LICENSE" "PRIVACY.md" \
+                 "PUBLISH_KO.md" "THIRD_PARTY_NOTICES.md" ".gitignore"
+          )
+          git archive --format=zip --output="dist/${GITHUB_REPOSITORY##*/}-${TAG}-source.zip" "${GITHUB_SHA}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "${TAG}" \
+            "dist/${GITHUB_REPOSITORY##*/}-${TAG}-install.zip" \
+            "dist/${GITHUB_REPOSITORY##*/}-${TAG}-source.zip" \
+            --title "${GITHUB_REPOSITORY##*/} ${TAG}" \
+            --generate-notes
