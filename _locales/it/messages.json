@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Pulizia della cache web"
+  },
+  "extDescription": {
+    "message": "Elimina immagini e file nella cache web con la frequenza scelta."
+  },
+  "title": {
+    "message": "Pulizia della cache web"
+  },
+  "subtitle": {
+    "message": "Gestisci la cache web"
+  },
+  "auto": {
+    "message": "Pulizia automatica"
+  },
+  "autoHint": {
+    "message": "Si avvia con la frequenza scelta"
+  },
+  "interval": {
+    "message": "Frequenza"
+  },
+  "h1": {
+    "message": "Ogni ora"
+  },
+  "h3": {
+    "message": "Ogni 3 ore"
+  },
+  "h6": {
+    "message": "Ogni 6 ore"
+  },
+  "h12": {
+    "message": "Ogni 12 ore"
+  },
+  "h24": {
+    "message": "Ogni giorno"
+  },
+  "h168": {
+    "message": "Ogni settimana"
+  },
+  "cleanNow": {
+    "message": "Svuota la cache ora"
+  },
+  "cleanSite": {
+    "message": "Svuota la cache del sito e ricarica la pagina"
+  },
+  "lastResult": {
+    "message": "Ultimo risultato"
+  },
+  "lastSuccess": {
+    "message": "Ultima pulizia riuscita"
+  },
+  "nextRun": {
+    "message": "Prossima pulizia"
+  },
+  "scheduleError": {
+    "message": "Pianificazione non disponibile. Riprova."
+  },
+  "retry": {
+    "message": "Riprova a pianificare"
+  },
+  "safe": {
+    "message": "Solo cache web"
+  },
+  "safeDetail": {
+    "message": "Cookie, cronologia, password salvate e file scaricati vengono conservati."
+  },
+  "slow": {
+    "message": "Dopo la pulizia i siti potrebbero caricarsi più lentamente. La pulizia del sito interessa solo l’origine corrente e ricarica la pagina."
+  },
+  "none": {
+    "message": "Nessun dato"
+  },
+  "off": {
+    "message": "Disattivata"
+  },
+  "unknown": {
+    "message": "Pianificazione non disponibile"
+  },
+  "waiting": {
+    "message": "In attesa"
+  },
+  "done": {
+    "message": "Completata"
+  },
+  "error": {
+    "message": "Pulizia non riuscita"
+  },
+  "reloadSkipped": {
+    "message": "Cache svuotata. La pagina è cambiata e non è stata ricaricata."
+  },
+  "reloadFailed": {
+    "message": "Cache svuotata. Impossibile ricaricare la pagina."
+  },
+  "siteChanged": {
+    "message": "La pagina è cambiata. Riprova."
+  },
+  "siteUnavailable": {
+    "message": "Disponibile solo sui normali siti web"
+  },
+  "busy": {
+    "message": "Pulizia in corso"
+  },
+  "connectionError": {
+    "message": "Impossibile connettersi all’estensione"
+  },
+  "saved": {
+    "message": "Impostazioni salvate"
+  },
+  "saveFailed": {
+    "message": "Impossibile salvare il risultato."
+  },
+  "resultUnknown": {
+    "message": "Risultato non disponibile. Controlla di nuovo lo stato."
+  },
+  "settings": {
+    "message": "Impostazioni e cronologia"
+  },
+  "excluded": {
+    "message": "Questo sito è escluso."
+  },
+  "paused": {
+    "message": "In pausa fino a"
+  },
+  "pause1": {
+    "message": "Sospendi per 1 ora"
+  },
+  "pause24": {
+    "message": "Sospendi per 24 ore"
+  },
+  "resume": {
+    "message": "Riprendi ora"
+  },
+  "running": {
+    "message": "Pulizia automatica attiva"
+  },
+  "range": {
+    "message": "Periodo da cancellare"
+  },
+  "all": {
+    "message": "Tutto il periodo"
+  },
+  "r1": {
+    "message": "Ultima ora"
+  },
+  "r24": {
+    "message": "Ultime 24 ore"
+  },
+  "r168": {
+    "message": "Ultimi 7 giorni"
+  },
+  "r672": {
+    "message": "Ultime 4 settimane"
+  },
+  "scope": {
+    "message": "Il periodo si applica alla pulizia automatica, manuale e del sito corrente."
+  },
+  "exceptions": {
+    "message": "Siti da escludere"
+  },
+  "hint": {
+    "message": "Inserisci fino a 100 origini, una per riga, come https://example.com. Registra separatamente ogni protocollo, sottodominio e porta."
+  },
+  "apply": {
+    "message": "Salva impostazioni"
+  },
+  "invalid": {
+    "message": "Verifica il numero e il formato delle origini. Percorsi e caratteri jolly non sono supportati."
+  },
+  "history": {
+    "message": "Cronologia e statistiche"
+  },
+  "retention": {
+    "message": "I conteggi si riferiscono alle ultime 100 esecuzioni salvate su questo dispositivo. La cronologia non contiene gli indirizzi dei siti."
+  },
+  "total": {
+    "message": "Esecuzioni totali"
+  },
+  "manual": {
+    "message": "Manuale"
+  },
+  "site": {
+    "message": "Sito corrente"
+  },
+  "language": {
+    "message": "Lingua"
+  },
+  "useBrowser": {
+    "message": "Lingua del browser"
+  }
+}

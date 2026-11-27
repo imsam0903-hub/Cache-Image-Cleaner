@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "キャッシュ画像・ファイルクリーナー"
+  },
+  "extDescription": {
+    "message": "指定した間隔でウェブのキャッシュ画像とファイルを削除します。"
+  },
+  "title": {
+    "message": "キャッシュ画像・ファイルクリーナー"
+  },
+  "subtitle": {
+    "message": "ウェブキャッシュを管理"
+  },
+  "auto": {
+    "message": "自動削除"
+  },
+  "autoHint": {
+    "message": "設定した間隔で実行します"
+  },
+  "interval": {
+    "message": "実行間隔"
+  },
+  "h1": {
+    "message": "1時間ごと"
+  },
+  "h3": {
+    "message": "3時間ごと"
+  },
+  "h6": {
+    "message": "6時間ごと"
+  },
+  "h12": {
+    "message": "12時間ごと"
+  },
+  "h24": {
+    "message": "毎日（24時間）"
+  },
+  "h168": {
+    "message": "毎週"
+  },
+  "cleanNow": {
+    "message": "今すぐキャッシュを削除"
+  },
+  "cleanSite": {
+    "message": "このサイトのキャッシュを削除して再読み込み"
+  },
+  "lastResult": {
+    "message": "前回の結果"
+  },
+  "lastSuccess": {
+    "message": "前回の成功日時"
+  },
+  "nextRun": {
+    "message": "次の自動削除"
+  },
+  "scheduleError": {
+    "message": "スケジュールを登録できません。再試行してください。"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "safe": {
+    "message": "ウェブキャッシュのみ"
+  },
+  "safeDetail": {
+    "message": "Cookie、履歴、保存したパスワード、ダウンロードしたファイルは保持されます。"
+  },
+  "slow": {
+    "message": "削除後は読み込みに時間がかかる場合があります。サイト単位の削除では現在のオリジンを対象にし、ページを再読み込みします。"
+  },
+  "none": {
+    "message": "記録なし"
+  },
+  "off": {
+    "message": "オフ"
+  },
+  "unknown": {
+    "message": "予定を取得できません"
+  },
+  "waiting": {
+    "message": "待機中"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "error": {
+    "message": "削除失敗"
+  },
+  "reloadSkipped": {
+    "message": "削除完了（ページが変わったため再読み込みを省略）"
+  },
+  "reloadFailed": {
+    "message": "削除完了（再読み込みに失敗）"
+  },
+  "siteChanged": {
+    "message": "ページが変わりました。再試行してください。"
+  },
+  "siteUnavailable": {
+    "message": "通常のウェブサイトのみ対応"
+  },
+  "busy": {
+    "message": "削除中"
+  },
+  "connectionError": {
+    "message": "拡張機能に接続できません"
+  },
+  "saved": {
+    "message": "設定を保存しました"
+  },
+  "saveFailed": {
+    "message": "結果を保存できませんでした"
+  },
+  "resultUnknown": {
+    "message": "結果を確認できません。状態を再確認してください。"
+  },
+  "settings": {
+    "message": "設定と削除履歴"
+  },
+  "excluded": {
+    "message": "除外リストに登録されています"
+  },
+  "paused": {
+    "message": "一時停止の終了日時"
+  },
+  "pause1": {
+    "message": "1時間停止"
+  },
+  "pause24": {
+    "message": "24時間停止"
+  },
+  "resume": {
+    "message": "今すぐ再開"
+  },
+  "running": {
+    "message": "自動削除はオンです"
+  },
+  "range": {
+    "message": "削除する期間"
+  },
+  "all": {
+    "message": "全期間"
+  },
+  "r1": {
+    "message": "過去1時間"
+  },
+  "r24": {
+    "message": "過去24時間"
+  },
+  "r168": {
+    "message": "過去7日間"
+  },
+  "r672": {
+    "message": "過去4週間"
+  },
+  "scope": {
+    "message": "期間は自動・手動・現在のサイトのすべてに適用されます。"
+  },
+  "exceptions": {
+    "message": "削除から除外するサイト"
+  },
+  "hint": {
+    "message": "https://example.com の形式で1行に1件、最大100件まで。プロトコル、サブドメイン、ポートごとに登録してください。"
+  },
+  "apply": {
+    "message": "設定を保存"
+  },
+  "invalid": {
+    "message": "件数と形式を確認してください。パスとワイルドカードは使用できません。"
+  },
+  "history": {
+    "message": "削除履歴と統計"
+  },
+  "retention": {
+    "message": "この端末に直近100件を保存し、その範囲で集計します。閲覧先のアドレスは記録しません。"
+  },
+  "total": {
+    "message": "合計"
+  },
+  "manual": {
+    "message": "手動"
+  },
+  "site": {
+    "message": "現在のサイト"
+  },
+  "language": {
+    "message": "言語設定"
+  },
+  "useBrowser": {
+    "message": "ブラウザの言語を使用"
+  }
+}

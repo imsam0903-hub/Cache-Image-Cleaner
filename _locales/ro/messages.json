@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Curățare cache web"
+  },
+  "extDescription": {
+    "message": "Șterge imaginile și fișierele din cache la intervalul ales."
+  },
+  "title": {
+    "message": "Curățare cache web"
+  },
+  "subtitle": {
+    "message": "Gestionează memoria cache web"
+  },
+  "auto": {
+    "message": "Curățare automată"
+  },
+  "autoHint": {
+    "message": "Rulează la intervalul ales"
+  },
+  "interval": {
+    "message": "Interval"
+  },
+  "h1": {
+    "message": "La fiecare oră"
+  },
+  "h3": {
+    "message": "La fiecare 3 ore"
+  },
+  "h6": {
+    "message": "La fiecare 6 ore"
+  },
+  "h12": {
+    "message": "La fiecare 12 ore"
+  },
+  "h24": {
+    "message": "Zilnic"
+  },
+  "h168": {
+    "message": "Săptămânal"
+  },
+  "cleanNow": {
+    "message": "Șterge cache-ul acum"
+  },
+  "cleanSite": {
+    "message": "Șterge cache-ul site-ului și reîncarcă pagina"
+  },
+  "lastResult": {
+    "message": "Ultimul rezultat"
+  },
+  "lastSuccess": {
+    "message": "Ultima curățare reușită"
+  },
+  "nextRun": {
+    "message": "Următoarea curățare"
+  },
+  "scheduleError": {
+    "message": "Programarea nu este disponibilă. Încearcă din nou."
+  },
+  "retry": {
+    "message": "Reîncearcă programarea"
+  },
+  "safe": {
+    "message": "Doar memoria cache web"
+  },
+  "safeDetail": {
+    "message": "Cookie-urile, istoricul, parolele salvate și fișierele descărcate sunt păstrate."
+  },
+  "slow": {
+    "message": "După curățare, site-urile se pot încărca mai lent. Curățarea site-ului vizează doar originea curentă și reîncarcă pagina."
+  },
+  "none": {
+    "message": "Fără înregistrări"
+  },
+  "off": {
+    "message": "Dezactivată"
+  },
+  "unknown": {
+    "message": "Programare indisponibilă"
+  },
+  "waiting": {
+    "message": "În așteptare"
+  },
+  "done": {
+    "message": "Finalizată"
+  },
+  "error": {
+    "message": "Curățare eșuată"
+  },
+  "reloadSkipped": {
+    "message": "Cache șters. Pagina s-a schimbat și nu a fost reîncărcată."
+  },
+  "reloadFailed": {
+    "message": "Cache șters. Reîncărcarea a eșuat."
+  },
+  "siteChanged": {
+    "message": "Pagina s-a schimbat. Încearcă din nou."
+  },
+  "siteUnavailable": {
+    "message": "Disponibil doar pe site-uri web obișnuite"
+  },
+  "busy": {
+    "message": "Curățare în curs"
+  },
+  "connectionError": {
+    "message": "Conectarea la extensie a eșuat"
+  },
+  "saved": {
+    "message": "Setări salvate"
+  },
+  "saveFailed": {
+    "message": "Rezultatul nu a putut fi salvat."
+  },
+  "resultUnknown": {
+    "message": "Rezultat indisponibil. Verifică din nou starea."
+  },
+  "settings": {
+    "message": "Setări și istoric"
+  },
+  "excluded": {
+    "message": "Acest site este exclus."
+  },
+  "paused": {
+    "message": "Suspendată până la"
+  },
+  "pause1": {
+    "message": "Pauză de 1 oră"
+  },
+  "pause24": {
+    "message": "Pauză de 24 de ore"
+  },
+  "resume": {
+    "message": "Reia acum"
+  },
+  "running": {
+    "message": "Curățarea automată este activată"
+  },
+  "range": {
+    "message": "Perioada de șters"
+  },
+  "all": {
+    "message": "Întreaga perioadă"
+  },
+  "r1": {
+    "message": "Ultima oră"
+  },
+  "r24": {
+    "message": "Ultimele 24 de ore"
+  },
+  "r168": {
+    "message": "Ultimele 7 zile"
+  },
+  "r672": {
+    "message": "Ultimele 4 săptămâni"
+  },
+  "scope": {
+    "message": "Perioada se aplică tuturor curățărilor: automate, manuale și pentru site-ul curent."
+  },
+  "exceptions": {
+    "message": "Site-uri excluse"
+  },
+  "hint": {
+    "message": "Introdu cel mult 100 de origini, câte una pe rând, de exemplu https://example.com. Adaugă separat fiecare protocol, subdomeniu și port."
+  },
+  "apply": {
+    "message": "Salvează setările"
+  },
+  "invalid": {
+    "message": "Verifică numărul și formatul originilor. Căile și metacaracterele nu sunt acceptate."
+  },
+  "history": {
+    "message": "Istoric și statistici"
+  },
+  "retention": {
+    "message": "Statisticile includ ultimele 100 de rulări salvate pe acest dispozitiv. Istoricul nu conține adresele site-urilor."
+  },
+  "total": {
+    "message": "Total rulări"
+  },
+  "manual": {
+    "message": "Manuală"
+  },
+  "site": {
+    "message": "Site curent"
+  },
+  "language": {
+    "message": "Limbă"
+  },
+  "useBrowser": {
+    "message": "Limba browserului"
+  }
+}

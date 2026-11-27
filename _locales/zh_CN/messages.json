@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "网页缓存清理工具"
+  },
+  "extDescription": {
+    "message": "按设定的时间间隔清理缓存的网页图片和文件。"
+  },
+  "title": {
+    "message": "网页缓存清理工具"
+  },
+  "subtitle": {
+    "message": "管理网页缓存"
+  },
+  "auto": {
+    "message": "自动清理"
+  },
+  "autoHint": {
+    "message": "按设定的时间间隔运行"
+  },
+  "interval": {
+    "message": "清理间隔"
+  },
+  "h1": {
+    "message": "每小时"
+  },
+  "h3": {
+    "message": "每 3 小时"
+  },
+  "h6": {
+    "message": "每 6 小时"
+  },
+  "h12": {
+    "message": "每 12 小时"
+  },
+  "h24": {
+    "message": "每天"
+  },
+  "h168": {
+    "message": "每周"
+  },
+  "cleanNow": {
+    "message": "立即清理缓存"
+  },
+  "cleanSite": {
+    "message": "清理当前网站缓存并刷新"
+  },
+  "lastResult": {
+    "message": "上次清理结果"
+  },
+  "lastSuccess": {
+    "message": "上次成功时间"
+  },
+  "nextRun": {
+    "message": "下次清理时间"
+  },
+  "scheduleError": {
+    "message": "无法设置定时清理，请重试。"
+  },
+  "retry": {
+    "message": "重试定时设置"
+  },
+  "safe": {
+    "message": "仅清理网页缓存"
+  },
+  "safeDetail": {
+    "message": "保留 Cookie、浏览记录、已保存的密码和已下载的文件。"
+  },
+  "slow": {
+    "message": "清理后，网站加载可能变慢。清理当前网站时，仅清理当前来源的缓存并刷新页面。"
+  },
+  "none": {
+    "message": "暂无记录"
+  },
+  "off": {
+    "message": "已关闭"
+  },
+  "unknown": {
+    "message": "定时清理不可用"
+  },
+  "waiting": {
+    "message": "等待中"
+  },
+  "done": {
+    "message": "已完成"
+  },
+  "error": {
+    "message": "清理失败"
+  },
+  "reloadSkipped": {
+    "message": "缓存已清理。页面已更改，已跳过刷新。"
+  },
+  "reloadFailed": {
+    "message": "缓存已清理，但刷新失败。"
+  },
+  "siteChanged": {
+    "message": "页面已更改，请重试。"
+  },
+  "siteUnavailable": {
+    "message": "仅适用于普通网页"
+  },
+  "busy": {
+    "message": "正在清理"
+  },
+  "connectionError": {
+    "message": "无法连接到扩展程序"
+  },
+  "saved": {
+    "message": "设置已保存"
+  },
+  "saveFailed": {
+    "message": "无法保存结果。"
+  },
+  "resultUnknown": {
+    "message": "暂无结果，请再次查看状态。"
+  },
+  "settings": {
+    "message": "设置和清理记录"
+  },
+  "excluded": {
+    "message": "此网站已排除。"
+  },
+  "paused": {
+    "message": "暂停至"
+  },
+  "pause1": {
+    "message": "暂停 1 小时"
+  },
+  "pause24": {
+    "message": "暂停 24 小时"
+  },
+  "resume": {
+    "message": "立即恢复"
+  },
+  "running": {
+    "message": "自动清理已开启"
+  },
+  "range": {
+    "message": "清理时间范围"
+  },
+  "all": {
+    "message": "全部时间"
+  },
+  "r1": {
+    "message": "过去 1 小时"
+  },
+  "r24": {
+    "message": "过去 24 小时"
+  },
+  "r168": {
+    "message": "过去 7 天"
+  },
+  "r672": {
+    "message": "过去 4 周"
+  },
+  "scope": {
+    "message": "所选时间范围适用于自动清理、手动清理和当前网站清理。"
+  },
+  "exceptions": {
+    "message": "排除的网站"
+  },
+  "hint": {
+    "message": "每行输入一个来源，最多 100 个，例如 https://example.com。不同的协议、子域名和端口需分别添加。"
+  },
+  "apply": {
+    "message": "保存设置"
+  },
+  "invalid": {
+    "message": "请检查来源的数量和格式。不支持路径或通配符。"
+  },
+  "history": {
+    "message": "清理记录和统计"
+  },
+  "retention": {
+    "message": "统计涵盖此设备上保存的最近 100 次执行记录。记录中不包含网站地址。"
+  },
+  "total": {
+    "message": "执行总次数"
+  },
+  "manual": {
+    "message": "手动清理"
+  },
+  "site": {
+    "message": "当前网站"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "useBrowser": {
+    "message": "跟随浏览器"
+  }
+}

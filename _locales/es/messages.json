@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Limpiador de caché web"
+  },
+  "extDescription": {
+    "message": "Borra imágenes y archivos de la caché web con la frecuencia elegida."
+  },
+  "title": {
+    "message": "Limpiador de caché web"
+  },
+  "subtitle": {
+    "message": "Gestiona la caché web"
+  },
+  "auto": {
+    "message": "Limpieza automática"
+  },
+  "autoHint": {
+    "message": "Se ejecuta con la frecuencia elegida"
+  },
+  "interval": {
+    "message": "Frecuencia"
+  },
+  "h1": {
+    "message": "Cada hora"
+  },
+  "h3": {
+    "message": "Cada 3 horas"
+  },
+  "h6": {
+    "message": "Cada 6 horas"
+  },
+  "h12": {
+    "message": "Cada 12 horas"
+  },
+  "h24": {
+    "message": "A diario"
+  },
+  "h168": {
+    "message": "Cada semana"
+  },
+  "cleanNow": {
+    "message": "Borrar caché ahora"
+  },
+  "cleanSite": {
+    "message": "Borrar la caché de este sitio y recargar"
+  },
+  "lastResult": {
+    "message": "Último resultado"
+  },
+  "lastSuccess": {
+    "message": "Última limpieza correcta"
+  },
+  "nextRun": {
+    "message": "Próxima limpieza"
+  },
+  "scheduleError": {
+    "message": "No se pudo programar la limpieza. Inténtalo de nuevo."
+  },
+  "retry": {
+    "message": "Volver a programar"
+  },
+  "safe": {
+    "message": "Solo caché web"
+  },
+  "safeDetail": {
+    "message": "Se conservan las cookies, el historial, las contraseñas guardadas y los archivos descargados."
+  },
+  "slow": {
+    "message": "Los sitios pueden tardar más en cargar tras la limpieza. La limpieza del sitio solo afecta al origen actual y recarga la página."
+  },
+  "none": {
+    "message": "Sin registros"
+  },
+  "off": {
+    "message": "Desactivada"
+  },
+  "unknown": {
+    "message": "Programación no disponible"
+  },
+  "waiting": {
+    "message": "En espera"
+  },
+  "done": {
+    "message": "Completada"
+  },
+  "error": {
+    "message": "Error de limpieza"
+  },
+  "reloadSkipped": {
+    "message": "Caché borrada. Se omitió la recarga porque cambió la página."
+  },
+  "reloadFailed": {
+    "message": "Caché borrada. Error al recargar."
+  },
+  "siteChanged": {
+    "message": "La página ha cambiado. Inténtalo de nuevo."
+  },
+  "siteUnavailable": {
+    "message": "Disponible solo en sitios web normales"
+  },
+  "busy": {
+    "message": "Limpieza en curso"
+  },
+  "connectionError": {
+    "message": "No se pudo conectar con la extensión"
+  },
+  "saved": {
+    "message": "Configuración guardada"
+  },
+  "saveFailed": {
+    "message": "No se pudo guardar el resultado."
+  },
+  "resultUnknown": {
+    "message": "Resultado no disponible. Vuelve a consultar el estado."
+  },
+  "settings": {
+    "message": "Configuración e historial"
+  },
+  "excluded": {
+    "message": "Este sitio está excluido."
+  },
+  "paused": {
+    "message": "En pausa hasta"
+  },
+  "pause1": {
+    "message": "Pausar 1 hora"
+  },
+  "pause24": {
+    "message": "Pausar 24 horas"
+  },
+  "resume": {
+    "message": "Reanudar ahora"
+  },
+  "running": {
+    "message": "Limpieza automática activada"
+  },
+  "range": {
+    "message": "Periodo que se borrará"
+  },
+  "all": {
+    "message": "Desde siempre"
+  },
+  "r1": {
+    "message": "Última hora"
+  },
+  "r24": {
+    "message": "Últimas 24 horas"
+  },
+  "r168": {
+    "message": "Últimos 7 días"
+  },
+  "r672": {
+    "message": "Últimas 4 semanas"
+  },
+  "scope": {
+    "message": "El periodo se aplica a la limpieza automática, manual y del sitio actual."
+  },
+  "exceptions": {
+    "message": "Sitios excluidos"
+  },
+  "hint": {
+    "message": "Introduce hasta 100 orígenes, uno por línea, como https://example.com. Añade cada protocolo, subdominio y puerto por separado."
+  },
+  "apply": {
+    "message": "Guardar configuración"
+  },
+  "invalid": {
+    "message": "Revisa el número y el formato de los orígenes. No se admiten rutas ni comodines."
+  },
+  "history": {
+    "message": "Historial y estadísticas"
+  },
+  "retention": {
+    "message": "Se cuentan las últimas 100 ejecuciones guardadas en este dispositivo. El historial omite las direcciones de los sitios."
+  },
+  "total": {
+    "message": "Total de ejecuciones"
+  },
+  "manual": {
+    "message": "Manual"
+  },
+  "site": {
+    "message": "Sitio actual"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "useBrowser": {
+    "message": "Idioma del navegador"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Cache Image & File Cleaner"
+  },
+  "extDescription": {
+    "message": "Clear cached web images and files at your chosen interval."
+  },
+  "title": {
+    "message": "Cache Image & File Cleaner"
+  },
+  "subtitle": {
+    "message": "Manage your web cache"
+  },
+  "auto": {
+    "message": "Automatic cleanup"
+  },
+  "autoHint": {
+    "message": "Runs at the selected interval"
+  },
+  "interval": {
+    "message": "Interval"
+  },
+  "h1": {
+    "message": "Every hour"
+  },
+  "h3": {
+    "message": "Every 3 hours"
+  },
+  "h6": {
+    "message": "Every 6 hours"
+  },
+  "h12": {
+    "message": "Every 12 hours"
+  },
+  "h24": {
+    "message": "Daily (24 hours)"
+  },
+  "h168": {
+    "message": "Weekly"
+  },
+  "cleanNow": {
+    "message": "Clear cache now"
+  },
+  "cleanSite": {
+    "message": "Clear this site cache and reload"
+  },
+  "lastResult": {
+    "message": "Last result"
+  },
+  "lastSuccess": {
+    "message": "Last success"
+  },
+  "nextRun": {
+    "message": "Next cleanup"
+  },
+  "scheduleError": {
+    "message": "Schedule unavailable. Please retry."
+  },
+  "retry": {
+    "message": "Retry schedule"
+  },
+  "safe": {
+    "message": "Web cache only"
+  },
+  "safeDetail": {
+    "message": "Cookies, history, saved passwords and downloaded files are not deleted."
+  },
+  "slow": {
+    "message": "Sites may load more slowly after cleanup. Site cleanup targets the current origin only and reloads the page."
+  },
+  "none": {
+    "message": "No record"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "unknown": {
+    "message": "Schedule unavailable"
+  },
+  "waiting": {
+    "message": "Waiting"
+  },
+  "done": {
+    "message": "Completed"
+  },
+  "error": {
+    "message": "Cleanup failed"
+  },
+  "reloadSkipped": {
+    "message": "Cache cleared; reload skipped (page changed)"
+  },
+  "reloadFailed": {
+    "message": "Cache cleared; reload failed"
+  },
+  "siteChanged": {
+    "message": "Page changed. Please try again."
+  },
+  "siteUnavailable": {
+    "message": "Available on regular websites only"
+  },
+  "busy": {
+    "message": "Cleanup in progress"
+  },
+  "connectionError": {
+    "message": "Could not connect to extension"
+  },
+  "saved": {
+    "message": "Settings saved"
+  },
+  "saveFailed": {
+    "message": "Could not save result."
+  },
+  "resultUnknown": {
+    "message": "Result unavailable. Check status again."
+  },
+  "settings": {
+    "message": "Settings and cleanup history"
+  },
+  "excluded": {
+    "message": "This site is excluded."
+  },
+  "paused": {
+    "message": "Paused until"
+  },
+  "pause1": {
+    "message": "Pause for 1 hour"
+  },
+  "pause24": {
+    "message": "Pause for 24 hours"
+  },
+  "resume": {
+    "message": "Resume now"
+  },
+  "running": {
+    "message": "Automatic cleanup is on"
+  },
+  "range": {
+    "message": "Time range to clear"
+  },
+  "all": {
+    "message": "All time"
+  },
+  "r1": {
+    "message": "Last hour"
+  },
+  "r24": {
+    "message": "Last 24 hours"
+  },
+  "r168": {
+    "message": "Last 7 days"
+  },
+  "r672": {
+    "message": "Last 4 weeks"
+  },
+  "scope": {
+    "message": "The time range applies to automatic, manual and current-site cleanup."
+  },
+  "exceptions": {
+    "message": "Sites to exclude"
+  },
+  "hint": {
+    "message": "Enter up to 100 origins, one per line, such as https://example.com. Register each scheme, subdomain and port separately."
+  },
+  "apply": {
+    "message": "Save settings"
+  },
+  "invalid": {
+    "message": "Check the number and format of origins. Paths and wildcards are unsupported."
+  },
+  "history": {
+    "message": "Cleanup history and statistics"
+  },
+  "retention": {
+    "message": "Counts cover the latest 100 runs stored on this device. History omits site addresses."
+  },
+  "total": {
+    "message": "Total runs"
+  },
+  "manual": {
+    "message": "Manual"
+  },
+  "site": {
+    "message": "Current site"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "useBrowser": {
+    "message": "Browser default"
+  }
+}

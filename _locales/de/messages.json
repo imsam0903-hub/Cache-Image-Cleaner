@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Webcache-Reinigung"
+  },
+  "extDescription": {
+    "message": "Entfernt zwischengespeicherte Bilder und Dateien im gewählten Intervall."
+  },
+  "title": {
+    "message": "Webcache-Reinigung"
+  },
+  "subtitle": {
+    "message": "Webcache verwalten"
+  },
+  "auto": {
+    "message": "Automatische Bereinigung"
+  },
+  "autoHint": {
+    "message": "Wird im gewählten Intervall ausgeführt"
+  },
+  "interval": {
+    "message": "Intervall"
+  },
+  "h1": {
+    "message": "Stündlich"
+  },
+  "h3": {
+    "message": "Alle 3 Stunden"
+  },
+  "h6": {
+    "message": "Alle 6 Stunden"
+  },
+  "h12": {
+    "message": "Alle 12 Stunden"
+  },
+  "h24": {
+    "message": "Täglich"
+  },
+  "h168": {
+    "message": "Wöchentlich"
+  },
+  "cleanNow": {
+    "message": "Cache jetzt leeren"
+  },
+  "cleanSite": {
+    "message": "Cache dieser Website leeren und Seite neu laden"
+  },
+  "lastResult": {
+    "message": "Letztes Ergebnis"
+  },
+  "lastSuccess": {
+    "message": "Letzte erfolgreiche Bereinigung"
+  },
+  "nextRun": {
+    "message": "Nächste Bereinigung"
+  },
+  "scheduleError": {
+    "message": "Zeitplanung nicht verfügbar. Bitte erneut versuchen."
+  },
+  "retry": {
+    "message": "Zeitplanung erneut versuchen"
+  },
+  "safe": {
+    "message": "Nur Webcache"
+  },
+  "safeDetail": {
+    "message": "Cookies, Verlauf, gespeicherte Passwörter und heruntergeladene Dateien bleiben erhalten."
+  },
+  "slow": {
+    "message": "Websites können nach der Bereinigung langsamer laden. Die Website-Bereinigung betrifft nur den aktuellen Ursprung und lädt die Seite neu."
+  },
+  "none": {
+    "message": "Keine Einträge"
+  },
+  "off": {
+    "message": "Aus"
+  },
+  "unknown": {
+    "message": "Zeitplan nicht verfügbar"
+  },
+  "waiting": {
+    "message": "Wartet"
+  },
+  "done": {
+    "message": "Abgeschlossen"
+  },
+  "error": {
+    "message": "Bereinigung fehlgeschlagen"
+  },
+  "reloadSkipped": {
+    "message": "Cache geleert. Die Seite hat sich geändert und wurde nicht neu geladen."
+  },
+  "reloadFailed": {
+    "message": "Cache geleert. Erneutes Laden fehlgeschlagen."
+  },
+  "siteChanged": {
+    "message": "Die Seite hat sich geändert. Bitte erneut versuchen."
+  },
+  "siteUnavailable": {
+    "message": "Nur auf normalen Websites verfügbar"
+  },
+  "busy": {
+    "message": "Bereinigung läuft"
+  },
+  "connectionError": {
+    "message": "Verbindung zur Erweiterung fehlgeschlagen"
+  },
+  "saved": {
+    "message": "Einstellungen gespeichert"
+  },
+  "saveFailed": {
+    "message": "Ergebnis konnte nicht gespeichert werden."
+  },
+  "resultUnknown": {
+    "message": "Ergebnis nicht verfügbar. Status erneut prüfen."
+  },
+  "settings": {
+    "message": "Einstellungen und Verlauf"
+  },
+  "excluded": {
+    "message": "Diese Website ist ausgeschlossen."
+  },
+  "paused": {
+    "message": "Pausiert bis"
+  },
+  "pause1": {
+    "message": "1 Stunde pausieren"
+  },
+  "pause24": {
+    "message": "24 Stunden pausieren"
+  },
+  "resume": {
+    "message": "Jetzt fortsetzen"
+  },
+  "running": {
+    "message": "Automatische Bereinigung ist aktiv"
+  },
+  "range": {
+    "message": "Zu löschender Zeitraum"
+  },
+  "all": {
+    "message": "Gesamter Zeitraum"
+  },
+  "r1": {
+    "message": "Letzte Stunde"
+  },
+  "r24": {
+    "message": "Letzte 24 Stunden"
+  },
+  "r168": {
+    "message": "Letzte 7 Tage"
+  },
+  "r672": {
+    "message": "Letzte 4 Wochen"
+  },
+  "scope": {
+    "message": "Der Zeitraum gilt für die automatische und manuelle Bereinigung sowie für die aktuelle Website."
+  },
+  "exceptions": {
+    "message": "Ausgeschlossene Websites"
+  },
+  "hint": {
+    "message": "Bis zu 100 Ursprünge eingeben, einen pro Zeile, z. B. https://example.com. Protokoll, Subdomain und Port jeweils gesondert angeben."
+  },
+  "apply": {
+    "message": "Einstellungen speichern"
+  },
+  "invalid": {
+    "message": "Anzahl und Format der Ursprünge prüfen. Pfade und Platzhalter sind nicht zulässig."
+  },
+  "history": {
+    "message": "Verlauf und Statistik"
+  },
+  "retention": {
+    "message": "Die Statistik umfasst die letzten 100 auf diesem Gerät gespeicherten Vorgänge. Website-Adressen werden im Verlauf nicht erfasst."
+  },
+  "total": {
+    "message": "Vorgänge insgesamt"
+  },
+  "manual": {
+    "message": "Manuell"
+  },
+  "site": {
+    "message": "Aktuelle Website"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "useBrowser": {
+    "message": "Browsersprache"
+  }
+}

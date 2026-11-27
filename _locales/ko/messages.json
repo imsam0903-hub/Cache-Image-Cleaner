@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "캐시 이미지·파일 정리기"
+  },
+  "extDescription": {
+    "message": "설정한 주기에 웹 이미지·파일 캐시만 정리합니다."
+  },
+  "title": {
+    "message": "캐시 이미지·파일 정리기"
+  },
+  "subtitle": {
+    "message": "웹 캐시 관리"
+  },
+  "auto": {
+    "message": "자동 캐시 정리"
+  },
+  "autoHint": {
+    "message": "설정한 간격으로 실행"
+  },
+  "interval": {
+    "message": "정리 주기"
+  },
+  "h1": {
+    "message": "1시간마다"
+  },
+  "h3": {
+    "message": "3시간마다"
+  },
+  "h6": {
+    "message": "6시간마다"
+  },
+  "h12": {
+    "message": "12시간마다"
+  },
+  "h24": {
+    "message": "매일 (24시간)"
+  },
+  "h168": {
+    "message": "매주"
+  },
+  "cleanNow": {
+    "message": "지금 캐시 정리"
+  },
+  "cleanSite": {
+    "message": "현재 사이트 캐시 정리 후 새로고침"
+  },
+  "lastResult": {
+    "message": "마지막 정리 결과"
+  },
+  "lastSuccess": {
+    "message": "마지막 성공 시각"
+  },
+  "nextRun": {
+    "message": "다음 자동 정리"
+  },
+  "scheduleError": {
+    "message": "예약 확인 실패. 다시 예약해 주세요."
+  },
+  "retry": {
+    "message": "예약 다시 확인"
+  },
+  "safe": {
+    "message": "웹 캐시만 삭제"
+  },
+  "safeDetail": {
+    "message": "쿠키, 방문 기록, 저장된 비밀번호, 다운로드 파일은 삭제하지 않습니다."
+  },
+  "slow": {
+    "message": "캐시 삭제 후 웹 리소스를 다시 받아 첫 로딩이 느려질 수 있습니다. 현재 사이트 정리는 같은 출처의 캐시만 대상으로 하며 페이지를 새로고침합니다."
+  },
+  "none": {
+    "message": "기록 없음"
+  },
+  "off": {
+    "message": "자동 정리 꺼짐"
+  },
+  "unknown": {
+    "message": "예약 확인 불가"
+  },
+  "waiting": {
+    "message": "실행 대기 중"
+  },
+  "done": {
+    "message": "정리 완료"
+  },
+  "error": {
+    "message": "정리 실패"
+  },
+  "reloadSkipped": {
+    "message": "정리 완료 · 페이지 변경으로 새로고침 생략"
+  },
+  "reloadFailed": {
+    "message": "정리 완료 · 새로고침 실패"
+  },
+  "siteChanged": {
+    "message": "페이지가 바뀌었습니다. 다시 시도해 주세요."
+  },
+  "siteUnavailable": {
+    "message": "일반 웹사이트에서만 사용 가능"
+  },
+  "busy": {
+    "message": "정리 중 · 잠시 후 확인"
+  },
+  "connectionError": {
+    "message": "확장 프로그램 상태 확인 실패"
+  },
+  "saved": {
+    "message": "설정 저장 완료"
+  },
+  "saveFailed": {
+    "message": "기록 저장 실패"
+  },
+  "resultUnknown": {
+    "message": "정리 결과 확인 불가. 상태를 다시 확인해 주세요."
+  },
+  "settings": {
+    "message": "설정 및 정리 이력"
+  },
+  "excluded": {
+    "message": "제외 목록에 등록된 사이트입니다."
+  },
+  "paused": {
+    "message": "일시 중지 해제 예정"
+  },
+  "pause1": {
+    "message": "1시간 중지"
+  },
+  "pause24": {
+    "message": "24시간 중지"
+  },
+  "resume": {
+    "message": "지금 재개"
+  },
+  "running": {
+    "message": "자동 정리 사용 중"
+  },
+  "range": {
+    "message": "정리할 캐시 기간"
+  },
+  "all": {
+    "message": "전체 기간"
+  },
+  "r1": {
+    "message": "최근 1시간"
+  },
+  "r24": {
+    "message": "최근 24시간"
+  },
+  "r168": {
+    "message": "최근 7일"
+  },
+  "r672": {
+    "message": "최근 4주"
+  },
+  "scope": {
+    "message": "선택한 기간은 자동 정리, 지금 정리, 현재 사이트 정리에 모두 적용됩니다."
+  },
+  "exceptions": {
+    "message": "정리에서 제외할 사이트"
+  },
+  "hint": {
+    "message": "한 줄에 주소 하나씩 최대 100개까지 입력하세요. https://example.com처럼 입력하며, 프로토콜·서브도메인·포트가 다르면 별도로 등록합니다."
+  },
+  "apply": {
+    "message": "설정 저장"
+  },
+  "invalid": {
+    "message": "주소 형식과 개수를 확인하세요. 경로·와일드카드는 사용할 수 없습니다."
+  },
+  "history": {
+    "message": "정리 이력 및 통계"
+  },
+  "retention": {
+    "message": "이 기기에 최근 실행 100건을 보관합니다. 통계는 보관 중인 기록 기준이며 방문 주소는 기록하지 않습니다."
+  },
+  "total": {
+    "message": "전체 실행"
+  },
+  "manual": {
+    "message": "지금 정리"
+  },
+  "site": {
+    "message": "현재 사이트"
+  },
+  "language": {
+    "message": "언어 설정"
+  },
+  "useBrowser": {
+    "message": "브라우저 언어 사용"
+  }
+}

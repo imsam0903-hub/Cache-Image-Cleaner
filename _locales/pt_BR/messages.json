@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Limpeza de cache da Web"
+  },
+  "extDescription": {
+    "message": "Limpe imagens e arquivos do cache da Web no intervalo escolhido."
+  },
+  "title": {
+    "message": "Limpeza de cache da Web"
+  },
+  "subtitle": {
+    "message": "Gerencie o cache da Web"
+  },
+  "auto": {
+    "message": "Limpeza automática"
+  },
+  "autoHint": {
+    "message": "Executada no intervalo escolhido"
+  },
+  "interval": {
+    "message": "Intervalo"
+  },
+  "h1": {
+    "message": "A cada hora"
+  },
+  "h3": {
+    "message": "A cada 3 horas"
+  },
+  "h6": {
+    "message": "A cada 6 horas"
+  },
+  "h12": {
+    "message": "A cada 12 horas"
+  },
+  "h24": {
+    "message": "Diariamente"
+  },
+  "h168": {
+    "message": "Semanalmente"
+  },
+  "cleanNow": {
+    "message": "Limpar cache agora"
+  },
+  "cleanSite": {
+    "message": "Limpar o cache deste site e recarregar"
+  },
+  "lastResult": {
+    "message": "Último resultado"
+  },
+  "lastSuccess": {
+    "message": "Última limpeza bem-sucedida"
+  },
+  "nextRun": {
+    "message": "Próxima limpeza"
+  },
+  "scheduleError": {
+    "message": "Não foi possível agendar. Tente novamente."
+  },
+  "retry": {
+    "message": "Tentar agendar novamente"
+  },
+  "safe": {
+    "message": "Somente o cache da Web"
+  },
+  "safeDetail": {
+    "message": "Cookies, histórico, senhas salvas e arquivos baixados são mantidos."
+  },
+  "slow": {
+    "message": "Os sites podem carregar mais devagar após a limpeza. A limpeza do site afeta apenas a origem atual e recarrega a página."
+  },
+  "none": {
+    "message": "Sem registros"
+  },
+  "off": {
+    "message": "Desativada"
+  },
+  "unknown": {
+    "message": "Agendamento indisponível"
+  },
+  "waiting": {
+    "message": "Aguardando"
+  },
+  "done": {
+    "message": "Concluída"
+  },
+  "error": {
+    "message": "Falha na limpeza"
+  },
+  "reloadSkipped": {
+    "message": "Cache limpo. A página mudou e não foi recarregada."
+  },
+  "reloadFailed": {
+    "message": "Cache limpo. Falha ao recarregar."
+  },
+  "siteChanged": {
+    "message": "A página mudou. Tente novamente."
+  },
+  "siteUnavailable": {
+    "message": "Disponível apenas em sites comuns"
+  },
+  "busy": {
+    "message": "Limpeza em andamento"
+  },
+  "connectionError": {
+    "message": "Não foi possível conectar à extensão"
+  },
+  "saved": {
+    "message": "Configurações salvas"
+  },
+  "saveFailed": {
+    "message": "Não foi possível salvar o resultado."
+  },
+  "resultUnknown": {
+    "message": "Resultado indisponível. Verifique o status novamente."
+  },
+  "settings": {
+    "message": "Configurações e histórico"
+  },
+  "excluded": {
+    "message": "Este site está na lista de exceções."
+  },
+  "paused": {
+    "message": "Em pausa até"
+  },
+  "pause1": {
+    "message": "Pausar por 1 hora"
+  },
+  "pause24": {
+    "message": "Pausar por 24 horas"
+  },
+  "resume": {
+    "message": "Retomar agora"
+  },
+  "running": {
+    "message": "Limpeza automática ativada"
+  },
+  "range": {
+    "message": "Período da limpeza"
+  },
+  "all": {
+    "message": "Todo o período"
+  },
+  "r1": {
+    "message": "Última hora"
+  },
+  "r24": {
+    "message": "Últimas 24 horas"
+  },
+  "r168": {
+    "message": "Últimos 7 dias"
+  },
+  "r672": {
+    "message": "Últimas 4 semanas"
+  },
+  "scope": {
+    "message": "O período se aplica à limpeza automática, manual e do site atual."
+  },
+  "exceptions": {
+    "message": "Sites excluídos da limpeza"
+  },
+  "hint": {
+    "message": "Insira até 100 origens, uma por linha, como https://example.com. Cadastre cada protocolo, subdomínio e porta separadamente."
+  },
+  "apply": {
+    "message": "Salvar configurações"
+  },
+  "invalid": {
+    "message": "Verifique a quantidade e o formato das origens. Caminhos e curingas não são aceitos."
+  },
+  "history": {
+    "message": "Histórico e estatísticas"
+  },
+  "retention": {
+    "message": "As contagens abrangem as últimas 100 execuções salvas neste dispositivo. Os endereços dos sites não aparecem no histórico."
+  },
+  "total": {
+    "message": "Total de execuções"
+  },
+  "manual": {
+    "message": "Manual"
+  },
+  "site": {
+    "message": "Site atual"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "useBrowser": {
+    "message": "Idioma do navegador"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Nettoyeur de cache web"
+  },
+  "extDescription": {
+    "message": "Efface les images et fichiers en cache à la fréquence choisie."
+  },
+  "title": {
+    "message": "Nettoyeur de cache web"
+  },
+  "subtitle": {
+    "message": "Gérer le cache web"
+  },
+  "auto": {
+    "message": "Nettoyage automatique"
+  },
+  "autoHint": {
+    "message": "Selon la fréquence choisie"
+  },
+  "interval": {
+    "message": "Fréquence"
+  },
+  "h1": {
+    "message": "Toutes les heures"
+  },
+  "h3": {
+    "message": "Toutes les 3 heures"
+  },
+  "h6": {
+    "message": "Toutes les 6 heures"
+  },
+  "h12": {
+    "message": "Toutes les 12 heures"
+  },
+  "h24": {
+    "message": "Chaque jour"
+  },
+  "h168": {
+    "message": "Chaque semaine"
+  },
+  "cleanNow": {
+    "message": "Effacer le cache maintenant"
+  },
+  "cleanSite": {
+    "message": "Effacer le cache du site et recharger la page"
+  },
+  "lastResult": {
+    "message": "Dernier résultat"
+  },
+  "lastSuccess": {
+    "message": "Dernier nettoyage réussi"
+  },
+  "nextRun": {
+    "message": "Prochain nettoyage"
+  },
+  "scheduleError": {
+    "message": "Programmation indisponible. Réessayez."
+  },
+  "retry": {
+    "message": "Réessayer la programmation"
+  },
+  "safe": {
+    "message": "Cache web uniquement"
+  },
+  "safeDetail": {
+    "message": "Les cookies, l’historique, les mots de passe enregistrés et les fichiers téléchargés sont conservés."
+  },
+  "slow": {
+    "message": "Après le nettoyage, les sites peuvent se charger plus lentement. Le nettoyage du site cible uniquement l’origine actuelle et recharge la page."
+  },
+  "none": {
+    "message": "Aucun enregistrement"
+  },
+  "off": {
+    "message": "Désactivé"
+  },
+  "unknown": {
+    "message": "Programmation indisponible"
+  },
+  "waiting": {
+    "message": "En attente"
+  },
+  "done": {
+    "message": "Terminé"
+  },
+  "error": {
+    "message": "Échec du nettoyage"
+  },
+  "reloadSkipped": {
+    "message": "Cache effacé. La page a changé et n’a pas été rechargée."
+  },
+  "reloadFailed": {
+    "message": "Cache effacé. Échec du rechargement."
+  },
+  "siteChanged": {
+    "message": "La page a changé. Réessayez."
+  },
+  "siteUnavailable": {
+    "message": "Disponible uniquement sur les sites web ordinaires"
+  },
+  "busy": {
+    "message": "Nettoyage en cours"
+  },
+  "connectionError": {
+    "message": "Connexion à l’extension impossible"
+  },
+  "saved": {
+    "message": "Paramètres enregistrés"
+  },
+  "saveFailed": {
+    "message": "Enregistrement du résultat impossible."
+  },
+  "resultUnknown": {
+    "message": "Résultat indisponible. Vérifiez à nouveau l’état."
+  },
+  "settings": {
+    "message": "Paramètres et historique"
+  },
+  "excluded": {
+    "message": "Ce site est exclu."
+  },
+  "paused": {
+    "message": "En pause jusqu’au"
+  },
+  "pause1": {
+    "message": "Suspendre 1 heure"
+  },
+  "pause24": {
+    "message": "Suspendre 24 heures"
+  },
+  "resume": {
+    "message": "Reprendre maintenant"
+  },
+  "running": {
+    "message": "Nettoyage automatique activé"
+  },
+  "range": {
+    "message": "Période à effacer"
+  },
+  "all": {
+    "message": "Toutes les périodes"
+  },
+  "r1": {
+    "message": "Dernière heure"
+  },
+  "r24": {
+    "message": "Dernières 24 heures"
+  },
+  "r168": {
+    "message": "7 derniers jours"
+  },
+  "r672": {
+    "message": "4 dernières semaines"
+  },
+  "scope": {
+    "message": "La période s’applique au nettoyage automatique, manuel et à celui du site actuel."
+  },
+  "exceptions": {
+    "message": "Sites à exclure"
+  },
+  "hint": {
+    "message": "Saisissez jusqu’à 100 origines, une par ligne, comme https://example.com. Indiquez séparément chaque protocole, sous-domaine et port."
+  },
+  "apply": {
+    "message": "Enregistrer les paramètres"
+  },
+  "invalid": {
+    "message": "Vérifiez le nombre et le format des origines. Les chemins et les caractères génériques ne sont pas acceptés."
+  },
+  "history": {
+    "message": "Historique et statistiques"
+  },
+  "retention": {
+    "message": "Les statistiques couvrent les 100 dernières exécutions enregistrées sur cet appareil. Les adresses des sites ne figurent pas dans l’historique."
+  },
+  "total": {
+    "message": "Nombre d’exécutions"
+  },
+  "manual": {
+    "message": "Manuel"
+  },
+  "site": {
+    "message": "Site actuel"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "useBrowser": {
+    "message": "Langue du navigateur"
+  }
+}

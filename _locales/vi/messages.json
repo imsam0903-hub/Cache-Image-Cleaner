@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Dọn bộ nhớ đệm web"
+  },
+  "extDescription": {
+    "message": "Xóa ảnh và tệp trong bộ nhớ đệm web theo chu kỳ đã chọn."
+  },
+  "title": {
+    "message": "Dọn bộ nhớ đệm web"
+  },
+  "subtitle": {
+    "message": "Quản lý bộ nhớ đệm web"
+  },
+  "auto": {
+    "message": "Tự động dọn dẹp"
+  },
+  "autoHint": {
+    "message": "Chạy theo chu kỳ đã chọn"
+  },
+  "interval": {
+    "message": "Chu kỳ"
+  },
+  "h1": {
+    "message": "Mỗi giờ"
+  },
+  "h3": {
+    "message": "Mỗi 3 giờ"
+  },
+  "h6": {
+    "message": "Mỗi 6 giờ"
+  },
+  "h12": {
+    "message": "Mỗi 12 giờ"
+  },
+  "h24": {
+    "message": "Hằng ngày"
+  },
+  "h168": {
+    "message": "Hằng tuần"
+  },
+  "cleanNow": {
+    "message": "Dọn bộ nhớ đệm ngay"
+  },
+  "cleanSite": {
+    "message": "Dọn bộ nhớ đệm của trang này rồi tải lại"
+  },
+  "lastResult": {
+    "message": "Kết quả gần nhất"
+  },
+  "lastSuccess": {
+    "message": "Lần thành công gần nhất"
+  },
+  "nextRun": {
+    "message": "Lần dọn tiếp theo"
+  },
+  "scheduleError": {
+    "message": "Không thể đặt lịch. Vui lòng thử lại."
+  },
+  "retry": {
+    "message": "Thử đặt lịch lại"
+  },
+  "safe": {
+    "message": "Chỉ xóa bộ nhớ đệm web"
+  },
+  "safeDetail": {
+    "message": "Cookie, nhật ký duyệt web, mật khẩu đã lưu và tệp đã tải xuống được giữ lại."
+  },
+  "slow": {
+    "message": "Các trang có thể tải chậm hơn sau khi dọn. Khi dọn trang hiện tại, chỉ bộ nhớ đệm của nguồn hiện tại bị xóa, sau đó trang sẽ tải lại."
+  },
+  "none": {
+    "message": "Chưa có bản ghi"
+  },
+  "off": {
+    "message": "Đã tắt"
+  },
+  "unknown": {
+    "message": "Không có lịch"
+  },
+  "waiting": {
+    "message": "Đang chờ"
+  },
+  "done": {
+    "message": "Hoàn tất"
+  },
+  "error": {
+    "message": "Dọn dẹp thất bại"
+  },
+  "reloadSkipped": {
+    "message": "Đã dọn bộ nhớ đệm. Bỏ qua tải lại vì trang đã thay đổi."
+  },
+  "reloadFailed": {
+    "message": "Đã dọn bộ nhớ đệm nhưng không tải lại được."
+  },
+  "siteChanged": {
+    "message": "Trang đã thay đổi. Vui lòng thử lại."
+  },
+  "siteUnavailable": {
+    "message": "Chỉ dùng được trên các trang web thông thường"
+  },
+  "busy": {
+    "message": "Đang dọn dẹp"
+  },
+  "connectionError": {
+    "message": "Không thể kết nối với tiện ích"
+  },
+  "saved": {
+    "message": "Đã lưu cài đặt"
+  },
+  "saveFailed": {
+    "message": "Không thể lưu kết quả."
+  },
+  "resultUnknown": {
+    "message": "Chưa có kết quả. Hãy kiểm tra lại trạng thái."
+  },
+  "settings": {
+    "message": "Cài đặt và lịch sử dọn dẹp"
+  },
+  "excluded": {
+    "message": "Trang này nằm trong danh sách loại trừ."
+  },
+  "paused": {
+    "message": "Tạm dừng đến"
+  },
+  "pause1": {
+    "message": "Tạm dừng 1 giờ"
+  },
+  "pause24": {
+    "message": "Tạm dừng 24 giờ"
+  },
+  "resume": {
+    "message": "Tiếp tục ngay"
+  },
+  "running": {
+    "message": "Đã bật dọn dẹp tự động"
+  },
+  "range": {
+    "message": "Khoảng thời gian cần dọn"
+  },
+  "all": {
+    "message": "Từ trước đến nay"
+  },
+  "r1": {
+    "message": "1 giờ qua"
+  },
+  "r24": {
+    "message": "24 giờ qua"
+  },
+  "r168": {
+    "message": "7 ngày qua"
+  },
+  "r672": {
+    "message": "4 tuần qua"
+  },
+  "scope": {
+    "message": "Khoảng thời gian này áp dụng cho dọn tự động, dọn thủ công và dọn trang hiện tại."
+  },
+  "exceptions": {
+    "message": "Trang web cần loại trừ"
+  },
+  "hint": {
+    "message": "Nhập tối đa 100 nguồn, mỗi dòng một nguồn, ví dụ https://example.com. Nhập riêng từng tổ hợp giao thức, tên miền phụ và cổng."
+  },
+  "apply": {
+    "message": "Lưu cài đặt"
+  },
+  "invalid": {
+    "message": "Kiểm tra số lượng và định dạng nguồn. Không hỗ trợ đường dẫn hoặc ký tự đại diện."
+  },
+  "history": {
+    "message": "Lịch sử và thống kê"
+  },
+  "retention": {
+    "message": "Số liệu dựa trên 100 lần chạy gần nhất được lưu trên thiết bị này. Lịch sử không ghi địa chỉ trang web."
+  },
+  "total": {
+    "message": "Tổng số lần chạy"
+  },
+  "manual": {
+    "message": "Thủ công"
+  },
+  "site": {
+    "message": "Trang hiện tại"
+  },
+  "language": {
+    "message": "Ngôn ngữ"
+  },
+  "useBrowser": {
+    "message": "Theo trình duyệt"
+  }
+}

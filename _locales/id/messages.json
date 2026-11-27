@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Pembersih cache web"
+  },
+  "extDescription": {
+    "message": "Hapus gambar dan berkas dalam cache web sesuai interval pilihan Anda."
+  },
+  "title": {
+    "message": "Pembersih cache web"
+  },
+  "subtitle": {
+    "message": "Kelola cache web"
+  },
+  "auto": {
+    "message": "Pembersihan otomatis"
+  },
+  "autoHint": {
+    "message": "Berjalan sesuai interval pilihan"
+  },
+  "interval": {
+    "message": "Interval"
+  },
+  "h1": {
+    "message": "Setiap jam"
+  },
+  "h3": {
+    "message": "Setiap 3 jam"
+  },
+  "h6": {
+    "message": "Setiap 6 jam"
+  },
+  "h12": {
+    "message": "Setiap 12 jam"
+  },
+  "h24": {
+    "message": "Setiap hari"
+  },
+  "h168": {
+    "message": "Setiap minggu"
+  },
+  "cleanNow": {
+    "message": "Bersihkan cache sekarang"
+  },
+  "cleanSite": {
+    "message": "Bersihkan cache situs ini dan muat ulang"
+  },
+  "lastResult": {
+    "message": "Hasil terakhir"
+  },
+  "lastSuccess": {
+    "message": "Terakhir berhasil"
+  },
+  "nextRun": {
+    "message": "Pembersihan berikutnya"
+  },
+  "scheduleError": {
+    "message": "Penjadwalan tidak tersedia. Coba lagi."
+  },
+  "retry": {
+    "message": "Coba jadwalkan lagi"
+  },
+  "safe": {
+    "message": "Hanya cache web"
+  },
+  "safeDetail": {
+    "message": "Cookie, histori, sandi tersimpan, dan berkas unduhan tetap disimpan."
+  },
+  "slow": {
+    "message": "Situs mungkin dimuat lebih lambat setelah dibersihkan. Pembersihan situs hanya mencakup asal web saat ini, lalu halaman dimuat ulang."
+  },
+  "none": {
+    "message": "Belum ada catatan"
+  },
+  "off": {
+    "message": "Nonaktif"
+  },
+  "unknown": {
+    "message": "Jadwal tidak tersedia"
+  },
+  "waiting": {
+    "message": "Menunggu"
+  },
+  "done": {
+    "message": "Selesai"
+  },
+  "error": {
+    "message": "Pembersihan gagal"
+  },
+  "reloadSkipped": {
+    "message": "Cache dibersihkan. Halaman berubah sehingga tidak dimuat ulang."
+  },
+  "reloadFailed": {
+    "message": "Cache dibersihkan. Gagal memuat ulang halaman."
+  },
+  "siteChanged": {
+    "message": "Halaman berubah. Coba lagi."
+  },
+  "siteUnavailable": {
+    "message": "Hanya tersedia di situs web biasa"
+  },
+  "busy": {
+    "message": "Sedang membersihkan"
+  },
+  "connectionError": {
+    "message": "Tidak dapat terhubung ke ekstensi"
+  },
+  "saved": {
+    "message": "Setelan disimpan"
+  },
+  "saveFailed": {
+    "message": "Gagal menyimpan hasil."
+  },
+  "resultUnknown": {
+    "message": "Hasil tidak tersedia. Periksa status lagi."
+  },
+  "settings": {
+    "message": "Setelan dan riwayat pembersihan"
+  },
+  "excluded": {
+    "message": "Situs ini dikecualikan."
+  },
+  "paused": {
+    "message": "Dijeda hingga"
+  },
+  "pause1": {
+    "message": "Jeda 1 jam"
+  },
+  "pause24": {
+    "message": "Jeda 24 jam"
+  },
+  "resume": {
+    "message": "Lanjutkan sekarang"
+  },
+  "running": {
+    "message": "Pembersihan otomatis aktif"
+  },
+  "range": {
+    "message": "Rentang waktu pembersihan"
+  },
+  "all": {
+    "message": "Semua waktu"
+  },
+  "r1": {
+    "message": "1 jam terakhir"
+  },
+  "r24": {
+    "message": "24 jam terakhir"
+  },
+  "r168": {
+    "message": "7 hari terakhir"
+  },
+  "r672": {
+    "message": "4 minggu terakhir"
+  },
+  "scope": {
+    "message": "Rentang waktu berlaku untuk pembersihan otomatis, manual, dan situs saat ini."
+  },
+  "exceptions": {
+    "message": "Situs yang dikecualikan"
+  },
+  "hint": {
+    "message": "Masukkan hingga 100 asal web, satu per baris, misalnya https://example.com. Daftarkan setiap kombinasi protokol, subdomain, dan porta secara terpisah."
+  },
+  "apply": {
+    "message": "Simpan setelan"
+  },
+  "invalid": {
+    "message": "Periksa jumlah dan format asal web. Jalur dan karakter pengganti tidak didukung."
+  },
+  "history": {
+    "message": "Riwayat dan statistik"
+  },
+  "retention": {
+    "message": "Statistik mencakup 100 proses terakhir yang tersimpan di perangkat ini. Alamat situs tidak dicatat dalam riwayat."
+  },
+  "total": {
+    "message": "Total proses"
+  },
+  "manual": {
+    "message": "Manual"
+  },
+  "site": {
+    "message": "Situs saat ini"
+  },
+  "language": {
+    "message": "Bahasa"
+  },
+  "useBrowser": {
+    "message": "Bahasa browser"
+  }
+}
