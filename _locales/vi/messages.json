@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Kết nối lại"
+  },
+  "excludeSite": {
+    "message": "Loại trừ trang này"
+  },
+  "includeSite": {
+    "message": "Bỏ loại trừ"
+  },
+  "clearHistory": {
+    "message": "Xóa lịch sử"
+  },
+  "historyCleared": {
+    "message": "Đã xóa lịch sử"
+  },
+  "noHistory": {
+    "message": "Chưa có lịch sử dọn dẹp."
+  },
+  "exclusionsFull": {
+    "message": "Danh sách loại trừ đã đầy (tối đa 100)."
   }
 }

@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Reconnect"
+  },
+  "excludeSite": {
+    "message": "Exclude this site"
+  },
+  "includeSite": {
+    "message": "Remove from exclusions"
+  },
+  "clearHistory": {
+    "message": "Clear history"
+  },
+  "historyCleared": {
+    "message": "History cleared"
+  },
+  "noHistory": {
+    "message": "No cleanup history yet."
+  },
+  "exclusionsFull": {
+    "message": "Exclusion list is full (max 100)."
   }
 }

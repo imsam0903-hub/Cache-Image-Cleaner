@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Переподключиться"
+  },
+  "excludeSite": {
+    "message": "Исключить этот сайт"
+  },
+  "includeSite": {
+    "message": "Убрать из исключений"
+  },
+  "clearHistory": {
+    "message": "Очистить историю"
+  },
+  "historyCleared": {
+    "message": "История очищена"
+  },
+  "noHistory": {
+    "message": "История очисток пока пуста."
+  },
+  "exclusionsFull": {
+    "message": "Список исключений заполнен (макс. 100)."
   }
 }

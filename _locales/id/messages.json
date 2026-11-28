@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Sambungkan ulang"
+  },
+  "excludeSite": {
+    "message": "Kecualikan situs ini"
+  },
+  "includeSite": {
+    "message": "Hapus dari pengecualian"
+  },
+  "clearHistory": {
+    "message": "Hapus riwayat"
+  },
+  "historyCleared": {
+    "message": "Riwayat dihapus"
+  },
+  "noHistory": {
+    "message": "Belum ada riwayat pembersihan."
+  },
+  "exclusionsFull": {
+    "message": "Daftar pengecualian penuh (maks. 100)."
   }
 }

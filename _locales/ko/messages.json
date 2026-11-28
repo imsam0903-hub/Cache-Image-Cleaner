@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "연결 다시 시도"
+  },
+  "excludeSite": {
+    "message": "이 사이트 제외"
+  },
+  "includeSite": {
+    "message": "제외 해제"
+  },
+  "clearHistory": {
+    "message": "이력 지우기"
+  },
+  "historyCleared": {
+    "message": "정리 이력을 비웠습니다"
+  },
+  "noHistory": {
+    "message": "아직 정리 기록이 없습니다."
+  },
+  "exclusionsFull": {
+    "message": "제외 목록이 가득 찼습니다 (최대 100개)."
   }
 }

@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "重新连接"
+  },
+  "excludeSite": {
+    "message": "排除此网站"
+  },
+  "includeSite": {
+    "message": "取消排除"
+  },
+  "clearHistory": {
+    "message": "清空记录"
+  },
+  "historyCleared": {
+    "message": "已清空记录"
+  },
+  "noHistory": {
+    "message": "暂无清理记录。"
+  },
+  "exclusionsFull": {
+    "message": "排除列表已满（最多 100 个）。"
   }
 }

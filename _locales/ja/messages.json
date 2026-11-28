@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "再接続"
+  },
+  "excludeSite": {
+    "message": "このサイトを除外"
+  },
+  "includeSite": {
+    "message": "除外を解除"
+  },
+  "clearHistory": {
+    "message": "履歴を消去"
+  },
+  "historyCleared": {
+    "message": "履歴を消去しました"
+  },
+  "noHistory": {
+    "message": "削除履歴はまだありません。"
+  },
+  "exclusionsFull": {
+    "message": "除外リストが上限（100件）に達しています。"
   }
 }

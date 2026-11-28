@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Riconnetti"
+  },
+  "excludeSite": {
+    "message": "Escludi questo sito"
+  },
+  "includeSite": {
+    "message": "Rimuovi dalle esclusioni"
+  },
+  "clearHistory": {
+    "message": "Cancella cronologia"
+  },
+  "historyCleared": {
+    "message": "Cronologia cancellata"
+  },
+  "noHistory": {
+    "message": "Nessuna cronologia di pulizia ancora."
+  },
+  "exclusionsFull": {
+    "message": "L'elenco esclusioni è pieno (max 100)."
   }
 }

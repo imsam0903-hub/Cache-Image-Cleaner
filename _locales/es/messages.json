@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Reconectar"
+  },
+  "excludeSite": {
+    "message": "Excluir este sitio"
+  },
+  "includeSite": {
+    "message": "Quitar de exclusiones"
+  },
+  "clearHistory": {
+    "message": "Borrar historial"
+  },
+  "historyCleared": {
+    "message": "Historial borrado"
+  },
+  "noHistory": {
+    "message": "Aún no hay historial de limpieza."
+  },
+  "exclusionsFull": {
+    "message": "La lista de exclusiones está llena (máx. 100)."
   }
 }

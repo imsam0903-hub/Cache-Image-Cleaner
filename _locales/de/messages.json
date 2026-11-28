@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Erneut verbinden"
+  },
+  "excludeSite": {
+    "message": "Diese Website ausschließen"
+  },
+  "includeSite": {
+    "message": "Ausschluss aufheben"
+  },
+  "clearHistory": {
+    "message": "Verlauf löschen"
+  },
+  "historyCleared": {
+    "message": "Verlauf gelöscht"
+  },
+  "noHistory": {
+    "message": "Noch kein Bereinigungsverlauf."
+  },
+  "exclusionsFull": {
+    "message": "Ausschlussliste ist voll (max. 100)."
   }
 }

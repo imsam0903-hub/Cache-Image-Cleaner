@@ -190,5 +190,23 @@
   },
   "reconnect": {
     "message": "Reconectare"
+  },
+  "excludeSite": {
+    "message": "Exclude acest site"
+  },
+  "includeSite": {
+    "message": "Elimină din excluderi"
+  },
+  "clearHistory": {
+    "message": "Șterge istoricul"
+  },
+  "historyCleared": {
+    "message": "Istoricul a fost șters"
+  },
+  "noHistory": {
+    "message": "Nu există încă istoric de curățare."
+  },
+  "exclusionsFull": {
+    "message": "Lista de excluderi este plină (maxim 100)."
   }
 }
