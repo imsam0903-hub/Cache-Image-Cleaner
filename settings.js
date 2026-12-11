@@ -12,6 +12,17 @@ const outcomes = {error:'error', success:'done', reload_skipped:'reloadSkipped',
 const badgeClass = outcome => outcome === 'success' ? 'ok' : outcome === 'error' ? 'err' : 'warn';
 let ready = false;
 let revision = 0;
+let reviewing = false;
+async function maybeShowReview(available) {
+  if (!available || reviewing || document.visibilityState !== 'visible') return;
+  reviewing = true;
+  try {
+    if ((await send({type:'CLAIM_REVIEW'})).show) byId('reviewOffer').hidden = false;
+  } catch { /* An optional link must never block the settings page. */ }
+  finally { reviewing = false; }
+}
+byId('dismissReview').onclick = () => { byId('reviewOffer').hidden = true; };
+byId('reviewLink').onclick = () => { byId('reviewOffer').hidden = true; };
 
 async function refresh() {
   const ticket = ++revision;
@@ -22,6 +33,7 @@ async function refresh() {
     byId('origins').value = (Array.isArray(data.exclusions) ? data.exclusions : []).join('\n');
     ready = true;
   }
+  void maybeShowReview(data.reviewAvailable);
   const paused = data.enabled && data.pauseUntil > Date.now();
   byId('pauseState').textContent = paused ? tr('paused') + ' ' + date(data.pauseUntil) : tr(data.enabled ? 'running' : 'off');
   for (const b of byId('pauseButtons').children) b.disabled = !data.enabled || (b.dataset.hours === '0' && !paused);
@@ -88,6 +100,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
 });
 window.addEventListener('focus', reload);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void reload(); });
 setInterval(reload, 60000);
 startLanguage('settings', () => {
   byId('notice').textContent = '';

@@ -5,10 +5,24 @@ const DEFAULTS = {enabled: false, intervalHours: 24, pauseUntil: 0, rangeHours: 
 const local = chrome.storage.local;
 const validHours = n => HOURS.includes(n) ? n : 24;
 let scheduleTail = Promise.resolve();
+let statusRepair = null;
 let active = null;
+let reviewClaiming = false;
+const REVIEW_AFTER = 4;
 let badgeTimer = null;
 const getAlarm = async () => (await chrome.alarms.getAll()).find(a => a.name === ALARM);
 const rangeValues = [0,1,24,168,672];
+// A status read must remain usable when Chromium's alarm service is slow.
+function boundedRead(promise, ms) {
+  let timer;
+  return Promise.race([promise, new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error('API read timed out')), ms);
+  })]).finally(() => clearTimeout(timer));
+}
+function repairInBackground() {
+  if (!statusRepair) statusRepair = ensureSchedule().finally(() => {statusRepair = null;});
+}
+
 
 async function setBadge(text, color) {
   try {
@@ -75,9 +89,9 @@ async function getActiveSite() {
   return {tabId: t.id, url: t.url, origin: u.origin};
 }
 const same = (a,b) => !!a && !!b && a.tabId === b.tabId && a.url === b.url;
-async function record(source, outcome) {
+async function record(source, outcome, diagnostic) {
   const at = Date.now();
-  const data = {lastAttempt: {at, source, outcome}};
+  const data = {cleanupPending:null, lastAttempt: {at, source, outcome, ...(diagnostic ? {diagnostic} : {})}};
   const ok = ['success','reload_failed','reload_skipped'].includes(outcome);
   if (ok) {
     data.lastSuccessfulCleanupAt = at;
@@ -87,10 +101,14 @@ async function record(source, outcome) {
     flashBadge('!', '#dc2626');
   }
   try {
-    const {history} = await local.get({history: []});
+    const {history, reviewUses} = await local.get({history: [], reviewUses: 0});
+    if (ok && source !== 'auto') {
+      const n = Number.isInteger(reviewUses) && reviewUses >= 0 ? reviewUses : 0;
+      if (n < REVIEW_AFTER) data.reviewUses = n + 1;
+    }
     data.history = [data.lastAttempt, ...(Array.isArray(history) ? history : [])].slice(0, 100);
-    await local.set(data); return {outcome}; }
-  catch (e) { console.error('Status save failed', e); return {outcome, saveFailed: true}; }
+    await local.set(data); return {outcome, diagnostic}; }
+  catch (e) { console.error('Status save failed', e); return {outcome, diagnostic: diagnostic || 'HISTORY_SAVE_FAILED', saveFailed: true}; }
 }
 function clean(source, expected) {
   if (active) return Promise.resolve({outcome:'busy'});
@@ -100,25 +118,30 @@ function clean(source, expected) {
       try { site = await getActiveSite(); } catch (_) { return {outcome:'site_unavailable'}; }
       if (!same(site, expected)) return {outcome:'site_changed'};
     }
+    let stage = 'SETTINGS_UNAVAILABLE';
     try {
       const raw = await local.get(DEFAULTS);
+      stage = 'INVALID_SETTINGS';
       if (!rangeValues.includes(raw.rangeHours) || !Array.isArray(raw.exclusions) || raw.exclusions.some(v => {try {const u = new URL(v); return !['http:', 'https:'].includes(u.protocol) || u.origin !== v;} catch {return true;}})) throw new Error('Invalid cleanup settings; save settings again');
-      const s = await settings();
+      const s = raw;
       if (source === 'auto' && (!s.enabled || s.pauseUntil > Date.now())) return {outcome:'paused'};
       if (site && s.exclusions.includes(site.origin)) return {outcome:'excluded'};
       const options = {since: s.rangeHours ? Date.now() - s.rangeHours * 3600000 : 0};
       if (site) options.origins = [site.origin];
       else if (s.exclusions.length) options.excludeOrigins = s.exclusions;
+      stage = 'PROGRESS_SAVE_FAILED';
+      await local.set({cleanupPending:{at:Date.now(),source}});
+      stage = 'CACHE_API_FAILED';
       await chrome.browsingData.remove(options, {cache:true});
     } catch (e) {
       console.error('Cache cleanup failed', e);
-      return record(source,'error');
+      return record(source,'error',stage);
     }
     if (source === 'site') {
       try {
-        if (!same(await getActiveSite(),site)) return record(source,'reload_skipped');
-        await chrome.tabs.reload(site.tabId,{bypassCache:true});
-      } catch (e) { return record(source,'reload_failed'); }
+        if (!same(await boundedRead(getActiveSite(), 2000),site)) return record(source,'reload_skipped','TAB_CHANGED');
+        await boundedRead(chrome.tabs.reload(site.tabId,{bypassCache:true}), 4000);
+      } catch (e) { return record(source,'reload_failed','TAB_RELOAD_UNCONFIRMED'); }
     }
     return record(source,'success');
   })();
@@ -166,19 +189,19 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
   let task;
   if (m?.type === 'STATUS') task = (async () => {
     const s = await settings();
-    const d = await local.get({lastSuccessfulCleanupAt:null,lastFullCleanupAt:null,lastAttempt:null,scheduleFailed:false});
-    let a, scheduleFailed = d.scheduleFailed;
-    try {
-      a = await getAlarm();
-      if (s.enabled && (!a || a.periodInMinutes !== s.intervalHours*60)) {
-        // Reconcile missing alarms without blocking status if the alarm API fails.
-        if (await ensureSchedule()) { a = await getAlarm(); scheduleFailed = false; }
-        else scheduleFailed = true;
+    const d = await local.get({lastSuccessfulCleanupAt:null,lastFullCleanupAt:null,lastAttempt:null,cleanupPending:null,scheduleFailed:false});
+    let a, scheduleFailed = s.enabled && d.scheduleFailed;
+    if (s.enabled) {
+      try { a = await boundedRead(getAlarm(), 850); }
+      catch (e) { console.debug('Status alarm lookup delayed', e); scheduleFailed = true; }
+      if (!a || a.periodInMinutes !== s.intervalHours * 60) {
+        scheduleFailed = true;
+        repairInBackground();
       }
-    } catch (e) { console.warn('Status alarm lookup failed', e); scheduleFailed = true; }
+    }
     return {s,...d,scheduleFailed,busy:!!active,next:s.enabled && a?.periodInMinutes === s.intervalHours*60 ? a.scheduledTime : null};
   })();
-  else if (m?.type === 'DETAIL') task = (async () => { const s = await settings(); const {history} = await local.get({history:[]}); return {...s,history:Array.isArray(history)?history.filter(row=>row && Number.isFinite(row.at)):[]}; })();
+  else if (m?.type === 'DETAIL') task = (async () => { const s = await settings(); const {history,reviewUses,reviewShown} = await local.get({history:[],reviewUses:0,reviewShown:false}); return {...s,reviewAvailable:Number.isInteger(reviewUses) && reviewUses>=REVIEW_AFTER && !reviewShown,history:Array.isArray(history)?history.filter(row=>row && Number.isFinite(row.at)):[]}; })();
   else if (m?.type === 'OPTIONS') task = (async () => {
     if (![0,1,24,168,672].includes(m.rangeHours) || !Array.isArray(m.exclusions) || m.exclusions.length > 100) return {invalid:true};
     const origins = [];
@@ -209,6 +232,17 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
     }
     await local.set({exclusions:[...set]});
     return {ok:true, excluded};
+  })();
+  else if (m?.type === 'CLAIM_REVIEW') task = (async () => {
+    // This optional link is available only on the settings page and only once per profile.
+    if (sender.url !== base+'settings.html' || reviewClaiming) return {show:false};
+    reviewClaiming = true;
+    try {
+      const {reviewUses,reviewShown} = await local.get({reviewUses:0,reviewShown:false});
+      if (!Number.isInteger(reviewUses) || reviewUses < REVIEW_AFTER || reviewShown) return {show:false};
+      await local.set({reviewShown:true});
+      return {show:true};
+    } finally { reviewClaiming = false; }
   })();
   else if (m?.type === 'CLEAR_HISTORY') task = (async () => {
     await local.set({history:[]});

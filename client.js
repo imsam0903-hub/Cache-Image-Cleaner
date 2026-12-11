@@ -4,7 +4,7 @@ function requestOnce(message) {
   return new Promise((resolve,reject) => {
     let done=false;
     const finish=(error,result)=>{if(done)return;done=true;clearTimeout(timer);error?reject(error):resolve(result);};
-    const timer=setTimeout(()=>finish(new Error('TIMEOUT')),readRequests.has(message.type)?4000:30000);
+    const timer=setTimeout(()=>finish(new Error('TIMEOUT')),readRequests.has(message.type)?1600:30000);
     try { chrome.runtime.sendMessage(message, response=>{
       const err=chrome.runtime.lastError;
       if(err) {console.debug?.('[Cache Cleaner]',message.type,err.message);finish(new Error('MESSAGE_FAILED'));}

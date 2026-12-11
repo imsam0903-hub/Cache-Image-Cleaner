@@ -131,3 +131,6 @@ button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2p
 }
 .info-box b { color: var(--text); font-size: 13px; }
 [hidden] { display: none !important; }
+
+.review-offer:not([hidden]) { padding: 8px 14px; font-size: 12px; }
+.review-offer a { color: inherit; }
