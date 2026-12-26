@@ -63,6 +63,7 @@
 
     <section class="panel status" aria-live="polite">
       <div class="stat-row"><span data-msg="lastResult"></span><b id="lastResult">—</b></div>
+      <div class="stat-row"><span data-msg="lastAttempt"></span><b id="lastAttempt">—</b></div>
       <div class="stat-row"><span data-msg="lastSuccess"></span><b id="lastRun">—</b></div>
       <div class="stat-row"><span data-msg="nextRun"></span><b id="nextRun">—</b></div>
       <p id="scheduleError" class="warn" hidden data-msg="scheduleError"></p>
@@ -70,6 +71,11 @@
     </section>
 
     <p id="notice" role="status"></p>
+    <div id="diagnostic" class="diagnostic" hidden>
+      <label for="diagnosticText" data-msg="errorCode"></label>
+      <input id="diagnosticText" readonly type="text" spellcheck="false">
+      <button id="copyDiagnostic" class="btn secondary small-btn" type="button" data-msg="copyError"></button>
+    </div>
     <button id="reconnect" class="btn secondary small-btn" type="button" hidden data-msg="reconnect"></button>
 
     <footer class="footer">

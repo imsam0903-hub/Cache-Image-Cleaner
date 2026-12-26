@@ -6,7 +6,9 @@ async function startLanguage(titleKey, redraw) {
   const selector = document.getElementById('language');
   const apply = preference => {
     const manual = Object.hasOwn(translations, preference);
-    const locale = new Intl.Locale(chrome.i18n.getUILanguage().replaceAll('_', '-'));
+    let locale;
+    try { locale = new Intl.Locale((chrome.i18n.getUILanguage() || 'en').replaceAll('_', '-')); }
+    catch { locale = new Intl.Locale('en'); }
     let browserLanguage = locale.language;
     if (browserLanguage === 'pt') browserLanguage = 'pt-BR';
     if (browserLanguage === 'zh' && locale.maximize().script === 'Hans') browserLanguage = 'zh-CN';
@@ -24,12 +26,11 @@ async function startLanguage(titleKey, redraw) {
       apply(changes.language.newValue);
     }
   });
-  try {
-    const {language} = await chrome.storage.local.get({language:'auto'});
-    if (!changed) apply(language);
-  } catch {
-    if (!changed) apply('auto');
-  }
+  // Render and start the UI even if the browser is still opening local storage.
+  apply('auto');
+  Promise.resolve().then(() => chrome.storage.local.get({language:'auto'})).then(({language}) => {
+    if (!changed && Object.hasOwn(translations, language) && language !== displayLanguage) apply(language);
+  }).catch(() => {});
   if (selector) {
     selector.disabled = false;
     selector.onchange = async () => {

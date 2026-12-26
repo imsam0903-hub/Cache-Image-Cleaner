@@ -3,7 +3,7 @@
     "message": "Cache Image & File Cleaner"
   },
   "extDescription": {
-    "message": "Clear cached web images and files at your chosen interval."
+    "message": "One-Click & Auto Chrome Cache Cleaner (Keep Cookies). Clear cached web images and files on a schedule or exclude sites."
   },
   "title": {
     "message": "Cache Image & File Cleaner"
@@ -66,7 +66,7 @@
     "message": "Cookies, history, saved passwords and downloaded files are not deleted."
   },
   "slow": {
-    "message": "Sites may load more slowly after cleanup. Site cleanup targets the current origin only and reloads the page."
+    "message": "Site cleanup clears cache for the active tab’s web origin, including the same origin in other tabs. It does not clear third-party origins. Only the active tab reloads."
   },
   "none": {
     "message": "No record"
@@ -208,5 +208,17 @@
   },
   "exclusionsFull": {
     "message": "Exclusion list is full (max 100)."
+  },
+  "spaceUnmeasured": {
+    "message": "Space freed is not measured: Chrome does not report the number of bytes cleared."
+  },
+  "reviewOptional": {
+    "message": "You can leave a review on the Chrome Web Store if you’d like."
+  },
+  "visitStore": {
+    "message": "Open Chrome Web Store listing"
+  },
+  "dismissReview": {
+    "message": "Dismiss"
   }
 }

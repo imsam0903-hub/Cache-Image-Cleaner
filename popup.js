@@ -3,7 +3,9 @@ const $=id=>document.getElementById(id);
 
 const enabled=$('enabled'), interval=$('interval'), now=$('cleanNow'), siteButton=$('cleanSite'), toggleExclude=$('toggleExclude');
 let site=null, siteExcluded=false, pending=false, saving=false, loaded=false, refreshSeq=0;
-let refreshing=null, connectionFailed=false, lastBusy=false;
+let refreshing=null, connectionFailed=false, lastBusy=false, siteSeq=0;
+let actionDiagnostic='', statusDiagnostic='', watchResultSince=0;
+let reconnectAt=0, reconnectDelay=1000, localized=false;
 async function refreshAfterAction(){if(refreshing)await refreshing;return refresh();}
 const reconnect=$('reconnect');
 
@@ -15,7 +17,7 @@ const openSettings=()=>chrome.runtime.openOptionsPage();
 $('settings').onclick=openSettings;
 $('settingsLink').onclick=openSettings;
 
-const outcomes={excluded:'excluded',success:'done',error:'error',reload_skipped:'reloadSkipped',reload_failed:'reloadFailed',site_changed:'siteChanged',site_unavailable:'siteUnavailable',busy:'busy'};
+const outcomes={unknown:'resultUnknown',excluded:'excluded',success:'done',error:'error',reload_skipped:'reloadSkipped',reload_failed:'reloadFailed',site_changed:'siteChanged',site_unavailable:'siteUnavailable',busy:'busy'};
 function outcome(k){return tr(outcomes[k]||'none');}
 function outcomeState(k, busy){
   if(busy)return 'warn';
@@ -24,6 +26,25 @@ function outcomeState(k, busy){
   if(k==='reload_failed'||k==='reload_skipped'||k==='excluded')return 'warn';
   return '';
 }
+const diagnosticCodes=new Set([
+  'TIMEOUT','MESSAGE_FAILED','NO_RESPONSE','INVALID_STATUS','WORKER_STATUS','WORKER_CLEAN_NOW','WORKER_CLEAN_SITE',
+  'SETTINGS_UNAVAILABLE','INVALID_SETTINGS','PROGRESS_SAVE_FAILED','CACHE_API_FAILED','HISTORY_SAVE_FAILED',
+  'TAB_CHANGED','TAB_RELOAD_UNCONFIRMED','UNCONFIRMED_RUN'
+]);
+function showDiagnostic(){
+  const code=actionDiagnostic||statusDiagnostic;
+  $('diagnostic').hidden=!diagnosticCodes.has(code);
+  $('diagnosticText').value=diagnosticCodes.has(code)?'CacheCleaner '+versionEl.textContent+' | '+code:'';
+}
+$('copyDiagnostic').onclick=async ()=>{
+  const input=$('diagnosticText');
+  input.focus(); input.select();
+  try{
+    if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(input.value);
+    else if(!document.execCommand('copy'))throw new Error('copy');
+    $('notice').textContent=tr('copied');
+  }catch{ $('notice').textContent=tr('selectCopy'); }
+};
 function controls(busy=lastBusy){
   enabled.disabled=!loaded||saving;
   interval.disabled=!loaded||saving||!enabled.checked;
@@ -60,12 +81,22 @@ async function readStatus(){
     if(seq!==refreshSeq)return;
     if(!d.s || typeof d.s.enabled!=='boolean')throw new Error('INVALID_STATUS');
     loaded=true;lastBusy=!!d.busy;
-    if(connectionFailed){$('notice').textContent='';connectionFailed=false;}
+    if(connectionFailed||$('notice').textContent===tr('connecting')){$('notice').textContent='';connectionFailed=false;}
     reconnect.hidden=true;
+    reconnectDelay=1000; reconnectAt=0;
     if(!saving){enabled.checked=d.s.enabled;interval.value=String(d.s.intervalHours);}
     const resEl=$('lastResult');
-    resEl.textContent=d.busy?tr('busy'):outcome(d.lastAttempt?.outcome);
-    resEl.dataset.state=outcomeState(d.lastAttempt?.outcome,d.busy);
+    const visible=d.cleanupPending ? {...d.cleanupPending,outcome:'unknown',diagnostic:'UNCONFIRMED_RUN'} : d.lastAttempt;
+    resEl.textContent=d.busy?tr(d.cleanupPending?.at < Date.now()-6000?'stillWorking':'busy'):outcome(visible?.outcome);
+    resEl.dataset.state=outcomeState(visible?.outcome,d.busy);
+    $('lastAttempt').textContent=date(visible?.at);
+    if(watchResultSince && !d.busy && !d.cleanupPending && visible?.at>=watchResultSince){
+      watchResultSince=0;
+      actionDiagnostic=visible.diagnostic||'';
+      $('notice').textContent=outcome(visible.outcome);
+    }
+    statusDiagnostic=!d.busy && visible?.diagnostic;
+    showDiagnostic();
     $('lastRun').textContent=date(d.lastSuccessfulCleanupAt);
     $('nextRun').textContent=!d.s.enabled?tr('off'):d.s.pauseUntil>Date.now()?tr('paused')+' '+date(d.s.pauseUntil):!d.next?tr('unknown'):d.next<=Date.now()?tr('waiting'):date(d.next);
     $('scheduleError').hidden=!(d.s.enabled&&(d.scheduleFailed||!d.next));
@@ -74,17 +105,22 @@ async function readStatus(){
   }catch(e){
     if(seq!==refreshSeq)return;
     loaded=false;connectionFailed=true;controls();reconnect.hidden=false;
+    reconnectAt=Date.now()+reconnectDelay; reconnectDelay=Math.min(15000,reconnectDelay*2);
+    statusDiagnostic=e.message;showDiagnostic();
     $('notice').textContent=connectionNotice(e);
     console.debug?.('[Cache Cleaner] STATUS',e);
   }
 }
 async function refreshSite(){
+  const siteTicket=++siteSeq;
   await Promise.all([refresh(),(async()=>{
     try{
       const r=await send({type:'SITE'});
+      if(siteTicket!==siteSeq)return;
       site=r.site||null;
       siteExcluded=!!r.excluded;
     }catch(e){
+      if(siteTicket!==siteSeq)return;
       site=null;siteExcluded=false;
       console.debug?.('[Cache Cleaner] SITE',e);
     }
@@ -115,12 +151,15 @@ async function flipExclude(){
   finally{saving=false;controls();}
 }
 async function run(isSite){
-  if(pending||!loaded)return;pending=true;controls(true);$('notice').textContent=tr('busy');let timer;
+  if(pending||!loaded)return;pending=true;controls(true);actionDiagnostic='';showDiagnostic();$('notice').textContent=tr('busy');
+  const startedAt=Date.now();watchResultSince=0;
+  const timer=setTimeout(()=>{$('notice').textContent=tr('stillWorking');},6000);
   try{
-    const r=await Promise.race([send(isSite?{type:'CLEAN_SITE',site}:{type:'CLEAN_NOW'}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),30000);})]);
+    const r=await send(isSite?{type:'CLEAN_SITE',site}:{type:'CLEAN_NOW'});
+    actionDiagnostic=r.diagnostic || '';
     $('notice').textContent=outcome(r.outcome)+(r.saveFailed?' '+tr('saveFailed'):'');
-  }catch{$('notice').textContent=tr('resultUnknown');}
-  finally{clearTimeout(timer);if(refreshing)await refreshing;pending=false;await refreshSite();}
+  }catch(e){watchResultSince=startedAt;actionDiagnostic=e.message;$('notice').textContent=tr('resultUnknown');}
+  finally{clearTimeout(timer);showDiagnostic();if(refreshing)await refreshing;pending=false;await refreshSite();}
 }
 enabled.addEventListener('change',()=>save());
 interval.addEventListener('change',()=>save());
@@ -128,13 +167,17 @@ $('retry').addEventListener('click',()=>save(true));
 now.addEventListener('click',()=>run(false));
 siteButton.addEventListener('click',()=>run(true));
 toggleExclude.addEventListener('click',()=>flipExclude());
-reconnect.onclick=()=>void refreshSite();
+reconnect.onclick=()=>{reconnectAt=0;void refreshSite();};
 chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local' && Object.keys(changes).some(k=>k!=='language'))void refreshSite();});
 startLanguage('title', () => {
   $('settings').title=tr('settings');
   $('settings').setAttribute('aria-label',tr('settings'));
   $('safePill').title=tr('safeDetail');
-  $('notice').textContent = pending ? tr('busy') : '';
+  if(!localized){ $('notice').textContent=tr('connecting'); localized=true; }
   void refreshSite();
 });
-setInterval(()=>{if(!pending&&!saving&&!connectionFailed&&chrome.runtime?.id)void refresh();},5000);
+setInterval(()=>{
+  if(pending||saving||!chrome.runtime?.id)return;
+  if(connectionFailed){if(Date.now()>=reconnectAt&&!refreshing)void refreshSite();}
+  else void refresh();
+},2500);
