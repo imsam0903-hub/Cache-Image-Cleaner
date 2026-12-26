@@ -1,4 +1,4 @@
-name: Publish versioned release
+name: Publish verified versioned release
 
 on:
   push:
@@ -16,29 +16,39 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out tagged source
+      - name: Check out the immutable release tag
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Validate version, packages and checksums
+      - name: Validate source, package versions and checksums
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         shell: bash
         run: |
           set -euo pipefail
-          VERSION="$(node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync("manifest.json","utf8")); process.stdout.write(m.version)')"
+          VERSION="$(node -p 'JSON.parse(require("fs").readFileSync("manifest.json","utf8")).version')"
           test "v${VERSION}" = "${RELEASE_TAG}"
+          REPO="${GITHUB_REPOSITORY##*/}"
           ASSET_DIR="release-assets/${VERSION}"
-          INSTALL="${ASSET_DIR}/Cache-Image-Cleaner-v3.1.0-install.zip"
-          SOURCE="${ASSET_DIR}/Cache-Image-Cleaner-v3.1.0-source.zip"
-          CHECKSUMS="${ASSET_DIR}/SHA256SUMS.txt"
-          test -f "${INSTALL}"
-          test -f "${SOURCE}"
-          test -f "${CHECKSUMS}"
-          (cd "${ASSET_DIR}" && sha256sum -c SHA256SUMS.txt)
+          INSTALL="${REPO}-v${VERSION}-install.zip"
+          SOURCE="${REPO}-v${VERSION}-source.zip"
+          cd "${ASSET_DIR}"
+          test -f "${INSTALL}" && test -f "${SOURCE}" && test -f SHA256SUMS.txt
+          sha256sum --strict -c SHA256SUMS.txt
+          python3 - "${VERSION}" "${INSTALL}" "${SOURCE}" <<'PY'
+          import json, sys, zipfile
+          version, install, source = sys.argv[1:]
+          for path, is_install in ((install, True), (source, False)):
+              with zipfile.ZipFile(path) as z:
+                  assert z.testzip() is None, path
+                  manifests = [n for n in z.namelist() if n.rsplit("/", 1)[-1] == "manifest.json"]
+                  assert len(manifests) == 1, (path, manifests)
+                  assert not is_install or manifests == ["manifest.json"], path
+                  assert json.loads(z.read(manifests[0]))["version"] == version, path
+          PY
 
-      - name: Publish GitHub Release
+      - name: Publish a new release without replacing existing assets
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
@@ -46,14 +56,14 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${RELEASE_TAG#v}"
+          REPO="${GITHUB_REPOSITORY##*/}"
           ASSET_DIR="release-assets/${VERSION}"
-          INSTALL="${ASSET_DIR}/Cache-Image-Cleaner-v3.1.0-install.zip"
-          SOURCE="${ASSET_DIR}/Cache-Image-Cleaner-v3.1.0-source.zip"
+          INSTALL="${ASSET_DIR}/${REPO}-v${VERSION}-install.zip"
+          SOURCE="${ASSET_DIR}/${REPO}-v${VERSION}-source.zip"
           CHECKSUMS="${ASSET_DIR}/SHA256SUMS.txt"
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            gh release upload "${RELEASE_TAG}" "${INSTALL}" "${SOURCE}" "${CHECKSUMS}" --clobber
-          else
-            gh release create "${RELEASE_TAG}" "${INSTALL}" "${SOURCE}" "${CHECKSUMS}" \
-              --title "Cache-Image-Cleaner ${RELEASE_TAG}" \
-              --generate-notes --target "${GITHUB_SHA}"
+            echo "Release already exists; leaving all assets and tag untouched."
+            exit 0
           fi
+          gh release create "${RELEASE_TAG}" "${INSTALL}" "${SOURCE}" "${CHECKSUMS}" \
+            --verify-tag --title "${REPO} ${RELEASE_TAG}" --generate-notes
